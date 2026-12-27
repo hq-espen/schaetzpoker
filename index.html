@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#1b2fd1,#0c1566);--deep:light-dark(#13229e,#080f4a);--panel:light-dark(#ffffff,#141c5c);
---ink:light-dark(#0d1238,#eef0ff);--on:#ffffff;--gold:#ffc83d;--goldd:#c98d00;--coral:#ff5a4e;--mute:light-dark(#5b6290,#a9b0e6);--line:light-dark(#dfe2f5,#26307a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--bg:#0b0b0b;--deep:#000;--panel:#171717;
+--ink:#f4f4f4;--on:#ffffff;--gold:#ff8a1f;--goldd:#a84a00;--coral:#ff6a00;--mute:#9b9b9b;--line:#2e2e2e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -21,30 +21,30 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 button:disabled{opacity:.4;cursor:not-allowed}
 input{font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:16px max(16px,4vw) 40px}
-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(16px,4vw);background:var(--deep)}
+header{border-bottom:3px solid var(--coral);display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(16px,4vw);background:var(--deep)}
 header h1{font-size:clamp(26px,4vw,40px)}
 header .meta{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:600}
 .pill{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;white-space:nowrap}
-.chipico{display:inline-block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a6,var(--gold) 45%,var(--goldd));border:3px dashed #fff8}
-.gold{background:var(--gold);color:#1a1400}
-.coral{background:var(--coral);color:#fff}
+.chipico{display:inline-block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffc58a,var(--coral) 45%,var(--goldd));border:3px dashed #fff9}
+.gold{background:var(--gold);color:#140800}
+.coral{background:var(--coral);color:#140800}
 .ghost{background:rgba(255,255,255,.14);color:var(--on)}
 .dark{background:var(--deep);color:#fff}
-.card{background:var(--panel);color:var(--ink);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 0 var(--deep)}
-.cat{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.card{background:var(--panel);color:var(--ink);border-radius:20px;padding:clamp(16px,3vw,28px);border:1px solid var(--line)}
+.cat{display:inline-block;background:var(--coral);color:#140800;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
 .q{font-size:clamp(28px,4.4vw,56px);margin:16px 0 8px}
 .unit{color:var(--mute);font-weight:600;font-size:18px}
 .hints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
 @media(max-width:560px){.hints{grid-template-columns:minmax(0,1fr)}}
 .hint{border-radius:16px;padding:16px 18px;min-height:100px;border:2px dashed var(--line);color:var(--mute)}
 .hint b{display:block;font-size:14px}
-.hint.on{border:0;background:var(--gold);color:#1a1400}
-.hint.on b{color:#5a4300}
+.hint.on{border:0;background:var(--gold);color:#140800}
+.hint.on b{color:#5c2800}
 .hint p{margin:4px 0 0;font-weight:800;font-size:clamp(18px,2.2vw,26px);line-height:1.25}
 .ans{font-family:"Archivo Black",sans-serif;font-size:clamp(44px,8vw,96px);color:var(--coral);line-height:1;margin:20px 0 0}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 4px;padding:0;list-style:none}
 .steps li{flex:1 1 110px;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;font-weight:600;font-size:14px;line-height:1.2}
-.steps li.now{background:var(--gold);color:#1a1400;font-weight:800}
+.steps li.now{background:var(--gold);color:#140800;font-weight:800}
 .steps li.done{opacity:.55}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
 .big{font-size:18px;padding:14px 26px}
@@ -54,7 +54,7 @@ header .meta{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:c
 @media(max-width:820px){.setup{grid-template-columns:minmax(0,1fr)}}
 label{font-weight:600;font-size:15px}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.cats label{display:flex;align-items:center;gap:8px;background:light-dark(#eef0ff,#1d2670);padding:8px 12px;border-radius:999px;min-height:44px;cursor:pointer}
+.cats label{display:flex;align-items:center;gap:8px;background:#232323;padding:8px 12px;border-radius:999px;min-height:44px;cursor:pointer}
 .cats input{width:20px;min-height:0;height:20px;accent-color:var(--coral)}
 .rules{margin:10px 0 0;padding-left:20px}.rules li{margin:6px 0}
 .err{color:var(--coral);font-weight:800;min-height:24px}
@@ -65,17 +65,17 @@ label{font-weight:600;font-size:15px}
 @media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr)}}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 @media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
-.mode{text-align:left;background:var(--panel);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 8px 0 var(--deep)}
+.mode:hover{border-color:var(--coral)}.mode{text-align:left;background:var(--panel);color:var(--ink);border-radius:20px;padding:22px;border:1px solid var(--line)}
 .mode h3{font-size:26px;margin-bottom:6px}
 .mode span{font-weight:400;color:var(--mute)}
 .cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
 .cmp div{display:grid;gap:6px}
 .res{display:grid;gap:8px;margin-top:14px}
-.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:12px;background:light-dark(#f1f3ff,#1d2670)}
-.rr.win{background:var(--gold);color:#1a1400}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:12px;background:#232323}
+.rr.win{background:var(--gold);color:#140800}
 /* Handy */
 .phone{max-width:520px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:16px}
-.seal{border-radius:24px;padding:28px 20px;text-align:center;background:var(--panel);color:var(--ink);box-shadow:0 10px 0 var(--deep)}
+.seal{border-radius:24px;padding:28px 20px;text-align:center;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .seal .num{font-family:"Archivo Black",sans-serif;font-size:clamp(48px,16vw,96px);line-height:1;color:var(--coral);overflow-wrap:anywhere;margin:10px 0}
 .seal .lock{font-family:"Archivo Black",sans-serif;font-size:40px;letter-spacing:6px;margin:14px 0;color:var(--mute)}
 .phone input{font-size:28px;min-height:64px;text-align:center;font-weight:800}
@@ -88,14 +88,14 @@ label{font-weight:600;font-size:15px}
 .code{font-family:"Archivo Black",sans-serif;font-size:clamp(44px,9vw,72px);letter-spacing:6px;line-height:1;color:var(--coral)}
 .lnk{font-weight:600;overflow-wrap:anywhere;margin:4px 0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9aa0c8;margin-right:8px;vertical-align:1px}
-.dot.on{background:#22c55e}
+.dot.on{background:var(--coral)}
 .seats{display:grid;gap:6px;margin-top:10px}
-.seat{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:light-dark(#f1f3ff,#1d2670)}
-.tag{font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:light-dark(#dfe2f5,#2c3790);white-space:nowrap}
-.tag.ok{background:#22c55e;color:#04210f}.tag.raus{background:var(--coral);color:#fff}
+.seat{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#232323}
+.tag{font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:#232323;white-space:nowrap}
+.tag.ok{background:var(--gold);color:#140800}.tag.raus{background:var(--coral);color:#fff}
 .phone .steps li{flex:1 1 90px;font-size:12px}
 .phone .q{font-size:clamp(24px,7vw,34px)}
-.phone .card{box-shadow:0 6px 0 var(--deep)}
+
 .seal label{text-align:left;color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){.hint.on,.ans{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.92)}to{transform:none}}}
 </style>
@@ -112,188 +112,188 @@ label{font-weight:600;font-size:15px}
 {
 const RAW={
 "Fußball":[
-["Wie oft wurde Brasilien Fußball-Weltmeister der Männer?","Titel",5,"Mindestens 3-mal.","Öfter als Deutschland."],
-["Wie oft wurde Deutschland Fußball-Weltmeister der Männer?","Titel",4,"Weniger als Brasilien.","Eine gerade Zahl."],
-["Wie breit ist ein Fußballtor (innen, Pfosten zu Pfosten)?","cm",732,"Zwischen 6 und 8 m.","Eine gerade Zahl."],
-["In welchem Jahr startete die erste Bundesliga-Saison?","",1963,"Nach 1950.","Im selben Jahr wurde der Porsche 911 vorgestellt."],
-["Wie hoch war die Ablöse für Neymar beim Wechsel zu Paris Saint-Germain 2017?","Mio. €",222,"Über 150 Mio. €.","Alle drei Ziffern sind gleich."],
-["Wie viele WM-Tore erzielte Miroslav Klose insgesamt?","Tore",16,"Mehr als 12.","Einer mehr als der Brasilianer Ronaldo (15)."],
-["Wie viele Bundesliga-Tore erzielte Gerd Müller?","Tore",365,"Zwischen 300 und 400.","So viele wie Tage im Jahr."],
-["Wie viele Bundesliga-Tore schoss Robert Lewandowski in der Rekordsaison 2020/21?","Tore",41,"Mehr als 35.","Einer mehr als Gerd Müllers alter Rekord."],
-["Wie lang ist das Spielfeld bei Länderspielen nach FIFA-Empfehlung?","m",105,"Zwischen 90 und 120 m.","Eine ungerade Zahl."],
-["Wie viele Tore fielen insgesamt im WM-Halbfinale 2014 Brasilien gegen Deutschland?","Tore",8,"Mehr als 6.","Eine gerade Zahl."],
-["Wie viele Mannschaften nehmen an der WM 2026 teil?","Teams",48,"Mehr als 32.","Ein Vielfaches von 16."],
-["In welchem Jahr wurde der DFB gegründet?","",1900,"Um die Jahrhundertwende.","Durch 100 teilbar."],
-["Wie weit ist der Elfmeterpunkt von der Torlinie entfernt?","m",11,"Zwischen 9 und 13 m.","So viele, wie ein Team Spieler auf dem Feld hat."]],
+["Wie oft hat Brasilien die Fußball-WM der Männer gewonnen?","Titel",5,"Kein Land hat öfter gewonnen.","Den letzten Titel holte Brasilien 2002 in Japan und Südkorea."],
+["Wie viele WM-Sterne trägt die deutsche Männer-Nationalmannschaft auf dem Trikot?","Sterne",4,"Der erste kam 1954 in Bern.","Der letzte kam 2014 in Rio dazu."],
+["Wie viele Zentimeter misst ein Fußballtor von Innenpfosten zu Innenpfosten?","cm",732,"Breiter als ein Kleinwagen lang ist.","Das Maß stammt aus England: genau 8 Yards."],
+["In welchem Jahr rollte der Ball zum ersten Mal in der Bundesliga?","",1963,"Gut zehn Jahre nach dem „Wunder von Bern“.","Im selben Jahr wurde der Porsche 911 vorgestellt."],
+["Wie viele Millionen Euro zahlte Paris Saint-Germain 2017 an den FC Barcelona für Neymar?","Mio. €",222,"Bis heute die höchste Ablöse der Fußballgeschichte.","Mehr als doppelt so viel wie der bisherige Rekord (Pogba, 105 Mio. €)."],
+["Wie viele WM-Tore hat Rekordtorschütze Miroslav Klose geschossen?","Tore",16,"Er spielte vier Weltmeisterschaften.","Einer mehr als der Brasilianer Ronaldo."],
+["Wie viele Bundesliga-Tore erzielte Gerd Müller in seiner Karriere?","Tore",365,"Bis heute Rekord – Lewandowski kam auf gut 300.","Ungefähr so viele wie Tage im Jahr."],
+["Wie viele Bundesliga-Tore schoss Robert Lewandowski in der Saison 2020/21?","Tore",41,"Damit brach er einen fast 50 Jahre alten Rekord.","Einer mehr als Gerd Müller 1971/72."],
+["Wie viele Meter lang ist das Spielfeld bei einem WM-Spiel?","m",105,"Länger als 100 m.","Die Breite beträgt 68 m."],
+["Wie viele Tore fielen insgesamt beim WM-Halbfinale Brasilien gegen Deutschland 2014?","Tore",8,"Zur Halbzeit stand es 0:5.","Brasilien traf in der 90. Minute."],
+["Wie viele Nationalmannschaften spielen bei der WM 2026 mit?","Teams",48,"So viele wie noch nie.","Die Hälfte mehr als bei der WM 2022."],
+["In welchem Jahr wurde der Deutsche Fußball-Bund gegründet?","",1900,"Deutschland hatte noch einen Kaiser.","Gegründet in Leipzig, genau an einem Jahrhundertwechsel."],
+["Wie viele Bundesligaspiele bestritt Rekordspieler Charly Körbel?","Spiele",602,"Er spielte nur für einen Verein: Eintracht Frankfurt.","Seine Bundesliga-Karriere lief von 1972 bis 1991."]],
 "Sport":[
-["Wie lang ist ein Marathon?","m",42195,"Über 40 km.","Die Zahl endet auf 5."],
-["In welcher Höhe hängt ein Basketballkorb?","cm",305,"Über 3 m.","Die Zahl endet auf 5."],
-["Wie schnell lief Usain Bolt beim 100-m-Weltrekord 2009?","Sekunden",9.58,"Unter 10 Sekunden.","Mehr als 9,5 Sekunden."],
-["In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?","",1896,"Im 19. Jahrhundert.","Ein Schaltjahr."],
-["Wie hoch ist ein Tennisnetz in der Mitte?","cm",91.4,"Unter 1 m.","Über 90 cm."],
-["Welchen Durchmesser hat ein Golfloch?","cm",10.8,"Zwischen 5 und 15 cm.","Etwas mehr als 10 cm."],
-["Wie weit reicht der Weitsprung-Weltrekord der Männer (Mike Powell, 1991)?","m",8.95,"Zwischen 8 und 10 m.","Knapp unter 9 m."],
-["Wie hoch liegt der Hochsprung-Weltrekord der Männer (Javier Sotomayor)?","m",2.45,"Über 2,30 m.","In Zentimetern endet die Zahl auf 5."],
-["Wie viele olympische Goldmedaillen gewann Michael Phelps?","Medaillen",23,"Über 20.","Eine ungerade Zahl."],
-["In welchem Jahr fand die erste Tour de France statt?","",1903,"Anfang des 20. Jahrhunderts.","Drei Jahre nach der Gründung des DFB."],
-["In welcher Höhe hängt beim Darts die Mitte der Scheibe (Bullseye)?","cm",173,"Zwischen 1,60 und 1,90 m.","Eine ungerade Zahl."],
-["Wie viele Grand-Slam-Titel im Einzel gewann Steffi Graf?","Titel",22,"Mehr als 15.","Eine gerade Zahl."],
-["Wie breit ist ein Handballtor?","cm",300,"Unter 4 m.","Ein glatter Meterwert."],
-["Wie hoch ist das Volleyballnetz bei den Männern?","cm",243,"Zwischen 2,20 und 2,60 m.","Eine ungerade Zahl."],
-["Welchen Durchmesser hat ein Eishockey-Puck?","cm",7.62,"Zwischen 5 und 10 cm.","Genau 3 Zoll."],
-["Wie weit steht ein Dartspieler von der Scheibe entfernt (Abwurflinie, waagerecht)?","cm",237,"Zwischen 2 und 3 m.","Eine ungerade Zahl."]],
+["Wie viele Meter läuft man bei einem Marathon?","m",42195,"Mehr als 40 Kilometer.","Die krumme Zahl stammt aus London 1908 – damit das Ziel vor der Königsloge lag."],
+["In wie vielen Zentimetern Höhe hängt ein Basketballkorb?","cm",305,"Die Höhe kommt aus den USA: genau 10 Fuß.","Etwas mehr als 3 Meter."],
+["In wie vielen Sekunden lief Usain Bolt 2009 in Berlin die 100 Meter?","Sekunden",9.58,"Unter 10 Sekunden – bis heute Weltrekord.","Sein Schnitt: rund 37,6 km/h."],
+["In welchem Jahr fanden in Athen die ersten Olympischen Spiele der Neuzeit statt?","",1896,"Im 19. Jahrhundert.","Zehn Jahre nach Benz' Motorwagen-Patent."],
+["Wie viele Zentimeter hoch ist ein Tennisnetz in der Mitte?","cm",91.4,"An den Pfosten ist es höher: 107 cm.","Genau 3 Fuß."],
+["Wie viele Zentimeter Durchmesser hat ein Golfloch?","cm",10.8,"Ein Golfball misst rund 4,3 cm.","Genau 4,25 Zoll."],
+["Wie viele Meter weit sprang Mike Powell 1991 – bis heute Weltrekord im Weitsprung?","m",8.95,"Er übertraf den legendären Rekord von Bob Beamon (8,90 m).","Knapp unter 9 Meter."],
+["Wie viele Meter hoch liegt der Hochsprung-Weltrekord der Männer?","m",2.45,"Aufgestellt 1993 von Javier Sotomayor.","Genau 60 cm unter einem Basketballkorb."],
+["Wie viele olympische Goldmedaillen hat Michael Phelps gewonnen?","Medaillen",23,"Allein 2008 in Peking holte er acht.","Insgesamt hat er 28 olympische Medaillen."],
+["In welchem Jahr fand die erste Tour de France statt?","",1903,"Anfang des 20. Jahrhunderts.","Im selben Jahr hoben die Gebrüder Wright zum ersten Motorflug ab."],
+["In wie vielen Zentimetern Höhe hängt die Mitte einer Dartscheibe?","cm",173,"Etwa auf Augenhöhe eines Erwachsenen.","Genau 5 Fuß 8 Zoll."],
+["Wie viele Grand-Slam-Titel im Einzel hat Steffi Graf gewonnen?","Titel",22,"1988 gewann sie alle vier Grand Slams plus Olympia-Gold.","Serena Williams hat einen mehr."],
+["Wie viele Zentimeter breit ist ein Handballtor?","cm",300,"Es ist 2 Meter hoch.","Etwas weniger als halb so breit wie ein Fußballtor."],
+["Wie viele Zentimeter hoch hängt das Volleyballnetz bei den Männern?","cm",243,"Bei den Frauen sind es 224 cm.","Knapp unter 2,50 m."],
+["Wie viele Zentimeter Durchmesser hat ein Eishockey-Puck?","cm",7.62,"Er ist 2,54 cm dick – genau ein Zoll.","Der Durchmesser ist dreimal so groß wie die Dicke."],
+["Wie viele Zentimeter steht ein Dartspieler beim Wurf von der Scheibe entfernt?","cm",237,"Mehr als 2 Meter.","Gemessen waagerecht von der Scheibe bis zur Abwurflinie, dem „Oche“."]],
 "Historie":[
-["In welchem Jahr wurde die Magna Carta besiegelt?","",1215,"Im 13. Jahrhundert.","Eine ungerade Zahl."],
-["In welchem Jahr wurde der Westfälische Frieden geschlossen?","",1648,"Im 17. Jahrhundert.","Er beendete den Dreißigjährigen Krieg."],
-["In welchem Jahr sank die Titanic?","",1912,"Im 20. Jahrhundert.","Vor dem Ersten Weltkrieg."],
-["Wie viele Jahre dauerte der Hundertjährige Krieg (1337 bis …)?","Jahre",116,"Länger als 100 Jahre.","Eine gerade Zahl."],
-["In welchem Jahr wurde die Universität Heidelberg gegründet?","",1386,"Im 14. Jahrhundert.","Die Zahl endet auf 6."],
-["In welchem Jahr v. Chr. wurde Rom der Sage nach gegründet?","Jahr v. Chr.",753,"Zwischen 500 und 1.000 v. Chr.","Eine ungerade Zahl."],
-["In welchem Jahr wurde Karl der Große zum Kaiser gekrönt?","",800,"Zwischen 700 und 900.","Ein glattes Jahrhundert."],
+["In welchem Jahr besiegelte der englische König Johann Ohneland die Magna Carta?","",1215,"Im Hochmittelalter.","Im 13. Jahrhundert."],
+["In welchem Jahr wurde in Münster und Osnabrück der Westfälische Frieden geschlossen?","",1648,"Im 17. Jahrhundert.","Er beendete den Dreißigjährigen Krieg."],
+["In welchem Jahr sank die Titanic auf ihrer Jungfernfahrt?","",1912,"Im 20. Jahrhundert.","Zwei Jahre vor Beginn des Ersten Weltkriegs."],
+["Wie viele Jahre dauerte der Hundertjährige Krieg zwischen England und Frankreich wirklich?","Jahre",116,"Er begann 1337.","Er endete 1453 – im selben Jahr fiel Konstantinopel."],
+["In welchem Jahr wurde die Universität Heidelberg gegründet – die älteste Deutschlands?","",1386,"Im Spätmittelalter.","Im 14. Jahrhundert."],
+["Im Jahr wie viel vor Christus wurde Rom der Sage nach gegründet?","Jahr v. Chr.",753,"Mehr als 500 Jahre vor Caesars Tod.","Zwischen 700 und 800 v. Chr."],
+["In welchem Jahr wurde Karl der Große in Rom zum Kaiser gekrönt?","",800,"Am ersten Weihnachtstag.","Ein glattes Jahrhundert."],
 ["In welchem Jahr veröffentlichte Martin Luther seine 95 Thesen?","",1517,"Im 16. Jahrhundert.","Ein Jahr nach dem Bayerischen Reinheitsgebot."],
-["In welchem Jahr wurde die Berliner Mauer gebaut?","",1961,"Nach 1955.","Eine ungerade Zahl."],
-["Wie viele Jahre bestand die DDR?","Jahre",41,"Mehr als 35.","Eine ungerade Zahl."],
-["In welchem Jahr erreichte Kolumbus Amerika?","",1492,"Im 15. Jahrhundert.","Eine gerade Zahl."]],
+["In welchem Jahr wurde die Berliner Mauer gebaut?","",1961,"Sie stand 28 Jahre.","Im selben Jahr flog Juri Gagarin ins All."],
+["Wie viele Jahre gab es die DDR?","Jahre",41,"Gegründet im selben Jahr wie die Bundesrepublik.","Sie endete im Oktober 1990."],
+["In welchem Jahr erreichte Christoph Kolumbus Amerika?","",1492,"Im 15. Jahrhundert.","Im selben Jahr fiel Granada, das letzte maurische Reich in Spanien."]],
 "Geld":[
-["Für wie viel wurde Leonardos „Salvator Mundi“ 2017 versteigert?","Mio. $",450.3,"Das teuerste je versteigerte Gemälde.","Zwischen 400 und 500 Mio. $."],
-["Wie viel kostete das erste iPhone 2007 in den USA (4 GB)?","$",499,"Unter 600 $.","Ein Dollar unter einem runden Betrag."],
-["Wie viel kostete das Deutschlandticket bei seinem Start 2023 im Monat?","€",49,"Unter 60 €.","Eine ungerade Zahl."],
-["Wie viele D-Mark entsprachen 1 Euro beim festen Umrechnungskurs?","DM",1.95583,"Zwischen 1,5 und 2,5.","Knapp unter 2."],
-["Wie hoch ist der Rundfunkbeitrag seit August 2021 im Monat?","€",18.36,"Zwischen 15 und 20 €.","Mehr als 18 €."],
-["Wie hoch war der gesetzliche Mindestlohn bei seiner Einführung 2015?","€ pro Stunde",8.5,"Unter 10 €.","Genau ein halber Euro über einem glatten Betrag."],
-["Wie viele Bitcoin zahlte ein Programmierer 2010 für zwei Pizzen?","Bitcoin",10000,"Mehr als 1.000.","Eine glatte Zehnerpotenz."],
-["Für wie viel kaufte Elon Musk 2022 Twitter?","Mrd. $",44,"Zwischen 30 und 60 Mrd. $.","Beide Ziffern sind gleich."],
-["Für wie viel kaufte Facebook 2014 WhatsApp (rund)?","Mrd. $",19,"Zwischen 10 und 30 Mrd. $.","Eine ungerade Zahl."],
-["Für wie viel kauften die USA 1867 Alaska von Russland?","Mio. $",7.2,"Unter 10 Mio. $.","Mehr als 7 Mio. $."]],
+["Für wie viele Millionen Dollar wurde Leonardo da Vincis „Salvator Mundi“ 2017 versteigert?","Mio. $",450.3,"Das teuerste je versteigerte Gemälde.","Mehr als 400 Millionen."],
+["Wie viele Dollar kostete das allererste iPhone 2007 in den USA (4 GB)?","$",499,"Mit Zweijahresvertrag.","Die 8-GB-Version kostete 100 Dollar mehr."],
+["Wie viele Euro kostete das Deutschlandticket im Monat, als es 2023 startete?","€",49,"Seit 2025 kostet es 58 €.","Sein Spitzname enthielt den Preis."],
+["Wie viele D-Mark war ein Euro beim festen Umrechnungskurs wert?","DM",1.95583,"Ungefähr zwei.","Etwas weniger als zwei – auf fünf Nachkommastellen festgelegt."],
+["Wie viele Euro Rundfunkbeitrag zahlt ein Haushalt seit August 2021 im Monat?","€",18.36,"Vorher waren es 17,50 €.","Zwischen 18 und 19 €."],
+["Wie viele Euro betrug der gesetzliche Mindestlohn, als er 2015 eingeführt wurde?","€ pro Stunde",8.5,"Unter 10 Euro.","Ein glatter Betrag plus 50 Cent."],
+["Wie viele Bitcoin zahlte ein Programmierer 2010 für zwei Pizzen?","Bitcoin",10000,"Heute wären das hunderte Millionen Dollar.","Eine glatte Zahl mit vier Nullen."],
+["Für wie viele Milliarden Dollar kaufte Elon Musk 2022 Twitter?","Mrd. $",44,"Er bot 54,20 Dollar pro Aktie.","Zwischen 40 und 50 Milliarden."],
+["Für wie viele Milliarden Dollar kaufte Facebook 2014 WhatsApp – rund?","Mrd. $",19,"Instagram hatte Facebook 2012 für 1 Milliarde gekauft.","Zwischen 15 und 25 Milliarden."],
+["Für wie viele Millionen Dollar kauften die USA 1867 Alaska von Russland?","Mio. $",7.2,"Umgerechnet rund 2 Cent pro Acre.","Zwischen 5 und 10 Millionen."]],
 "Tiere":[
-["Wie viele Herzen hat ein Oktopus?","Herzen",3,"Mehr als eins.","Eine ungerade Zahl."],
-["Wie viele Augen hat eine Honigbiene?","Augen",5,"Mehr als 2.","Eine ungerade Zahl."],
-["Wie viele Halswirbel hat eine Giraffe?","Wirbel",7,"Weniger als 10.","Genauso viele wie ein Mensch."],
-["Wie viele Monate dauert die Tragzeit eines Afrikanischen Elefanten ungefähr?","Monate",22,"Mehr als 18 Monate.","Knapp zwei Jahre."],
-["Wie viele Beine hat ein Hummer (Scheren mitgezählt)?","Beine",10,"Mehr als 6.","Eine gerade Zahl."],
-["Wie viele Zähne hat ein erwachsener Hund?","Zähne",42,"Mehr als ein Mensch (32).","Eine gerade Zahl."],
-["Wie viele Zehen hat eine Katze insgesamt?","Zehen",18,"Zwischen 15 und 20.","Vorne mehr als hinten."],
-["Wie schnell kann ein Strauß laufen (rund)?","km/h",70,"Über 50 km/h.","Durch 10 teilbar."],
-["Wie schwer kann ein Afrikanischer Elefantenbulle werden (rund)?","Tonnen",6,"Mehr als 4 Tonnen.","Eine gerade Zahl."],
-["Wie viele Mägen (Magenabschnitte) hat eine Kuh?","Mägen",4,"Mehr als 2.","Eine gerade Zahl."]],
+["Wie viele Herzen hat ein Oktopus?","Herzen",3,"Mehr als ein Mensch.","Zwei davon pumpen Blut nur durch die Kiemen."],
+["Wie viele Augen hat eine Honigbiene?","Augen",5,"Zwei große Facettenaugen sieht man sofort.","Dazu kommen kleine Punktaugen auf dem Scheitel."],
+["Wie viele Halswirbel hat eine Giraffe?","Wirbel",7,"Jeder einzelne Wirbel ist sehr lang.","Genauso viele wie ein Mensch."],
+["Wie viele Monate ist eine Elefantenkuh trächtig – ungefähr?","Monate",22,"Länger als jedes andere Landsäugetier.","Knapp zwei Jahre."],
+["Wie viele Beine hat ein Hummer – die Scheren mitgezählt?","Beine",10,"Mehr als ein Insekt.","Der Name seiner Ordnung verrät es: Decapoda."],
+["Wie viele Zähne hat ein erwachsener Hund?","Zähne",42,"Mehr als ein Mensch.","Welpen haben 28."],
+["Wie viele Zehen hat eine Katze insgesamt?","Zehen",18,"Vorne hat sie mehr als hinten.","Hinten je vier."],
+["Wie viele km/h schafft ein Strauß im Sprint – rund?","km/h",70,"Schneller als jeder Mensch.","Fast doppelt so schnell wie Usain Bolt im Schnitt."],
+["Wie viele Tonnen kann ein Afrikanischer Elefantenbulle wiegen – rund?","Tonnen",6,"Schwerstes Landtier der Erde.","So viel wie etwa vier Mittelklasse-Autos."],
+["Wie viele Mägen hat eine Kuh?","Mägen",4,"Mehr als einer.","Einer davon heißt Pansen."]],
 "Anatomie":[
-["Wie viele Knochen hat ein erwachsener Mensch?","Knochen",206,"Zwischen 150 und 250.","Eine gerade Zahl."],
-["Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?","Zähne",32,"Zwischen 25 und 40.","Eine Zweierpotenz."],
-["Wie groß war Robert Wadlow, der größte Mensch der Geschichte?","cm",272,"Über 2,50 m.","Eine gerade Zahl."],
-["Wie viele Rippenpaare hat ein Mensch normalerweise?","Paare",12,"Mehr als 10.","So viele wie Monate im Jahr."],
-["Wie viele Milchzähne hat ein Kind?","Zähne",20,"Weniger als 25.","Durch 10 teilbar."],
-["Wie viele Chromosomen hat eine menschliche Körperzelle?","Chromosomen",46,"Zwischen 40 und 50.","Eine gerade Zahl."],
-["Wie viele Lungenlappen hat ein Mensch insgesamt?","Lappen",5,"Rechts mehr als links.","Eine ungerade Zahl."],
-["Wie viele Knochen hat eine menschliche Hand (mit Handwurzel)?","Knochen",27,"Mehr als 20.","Eine ungerade Zahl."],
-["Wie viel Blut hat ein Erwachsener ungefähr?","Liter",5,"Zwischen 3 und 8 Liter.","Eine ungerade Zahl."]],
+["Wie viele Knochen hat ein erwachsener Mensch?","Knochen",206,"Ein Baby hat deutlich mehr – einige wachsen später zusammen.","Über 200."],
+["Wie viele Zähne hat ein Erwachsener – Weisheitszähne mitgezählt?","Zähne",32,"Kinder haben 20 Milchzähne.","Vier davon sind Weisheitszähne."],
+["Wie viele Zentimeter groß war Robert Wadlow, der größte Mensch der Geschichte?","cm",272,"Er lebte von 1918 bis 1940 in den USA.","Über 2,50 m."],
+["Wie viele Rippenpaare hat ein Mensch normalerweise?","Paare",12,"Die untersten zwei Paare heißen „freie Rippen“.","So viele wie Monate im Jahr."],
+["Wie viele Milchzähne hat ein Kind?","Zähne",20,"Weniger als ein Erwachsener (32).","Ab etwa sechs Jahren fallen sie aus."],
+["Wie viele Chromosomen stecken in einer menschlichen Körperzelle?","Chromosomen",46,"Sie kommen in Paaren vor.","Mehr als 40."],
+["Wie viele Lungenlappen hat ein Mensch insgesamt?","Lappen",5,"Rechts mehr als links.","Links ist Platz fürs Herz – dort sind es zwei."],
+["Wie viele Knochen stecken in einer menschlichen Hand – mit Handwurzel?","Knochen",27,"Allein die Finger haben 14.","Die Handwurzel hat 8."],
+["Wie viele Liter Blut hat ein Erwachsener ungefähr?","Liter",5,"Etwa 7 bis 8 % des Körpergewichts.","Bei der Blutspende gibt man einen halben Liter ab."]],
 "Technik":[
-["In welchem Jahr kam das erste iPhone auf den Markt?","",2007,"Im 21. Jahrhundert.","Eine ungerade Zahl."],
-["In welchem Jahr wurde die erste SMS verschickt?","",1992,"In den 1990er-Jahren.","Eine gerade Zahl."],
-["In welchem Jahr wurde Google gegründet?","",1998,"In den 1990er-Jahren.","Zwei Jahre vor der Jahrtausendwende."],
-["In welchem Jahr wurde das World Wide Web öffentlich zugänglich?","",1991,"Zwischen 1985 und 1995.","Ein Jahr nach der Wiedervereinigung."],
-["In welchem Jahr stellte Konrad Zuse den Z3 fertig, den ersten funktionsfähigen Computer?","",1941,"In der ersten Hälfte des 20. Jahrhunderts.","Während des Zweiten Weltkriegs."],
-["In welchem Jahr wurde Apple gegründet?","",1976,"In den 1970er-Jahren.","Eine gerade Zahl."],
-["Wie viel Speicher hatte eine 3,5-Zoll-HD-Diskette?","MB",1.44,"Unter 2 MB.","Mehr als 1,4 MB."],
-["Wie viele Zeichen durfte ein Tweet bis 2017 höchstens haben?","Zeichen",140,"Zwischen 100 und 200.","Die Hälfte des heutigen Limits."],
-["In welchem Jahr wurde YouTube gegründet?","",2005,"Im 21. Jahrhundert.","Zwei Jahre vor dem ersten iPhone."],
-["In welchem Jahr erschien der erste Game Boy?","",1989,"In den 1980er-Jahren.","Im Jahr des Mauerfalls."],
-["Wie viele Zeichen umfasst der ursprüngliche ASCII-Zeichensatz?","Zeichen",128,"Zwischen 100 und 200.","Eine Zweierpotenz."]],
+["In welchem Jahr stellte Steve Jobs das erste iPhone vor?","",2007,"Im 21. Jahrhundert.","Zwei Jahre nach dem Start von YouTube."],
+["In welchem Jahr wurde die erste SMS verschickt?","",1992,"Der Text lautete „Merry Christmas“.","In den 1990ern."],
+["In welchem Jahr wurde Google gegründet?","",1998,"In den 1990ern.","Zwei Jahre vor der Jahrtausendwende."],
+["In welchem Jahr ging das World Wide Web öffentlich online?","",1991,"Erfunden am CERN in Genf.","Ein Jahr nach der Wiedervereinigung."],
+["In welchem Jahr stellte Konrad Zuse den Z3 fertig – den ersten funktionsfähigen Computer?","",1941,"Während des Zweiten Weltkriegs.","Im selben Jahr griff Japan Pearl Harbor an."],
+["In welchem Jahr wurde Apple gegründet?","",1976,"In einer Garage in Kalifornien.","Zwei Jahre nach dem ersten VW Golf."],
+["Wie viele Megabyte passten auf eine 3,5-Zoll-HD-Diskette?","MB",1.44,"Weniger als ein einziges Handyfoto heute.","Mehr als 1,4 MB."],
+["Wie viele Zeichen durfte ein Tweet bis 2017 haben?","Zeichen",140,"Angelehnt an die SMS-Länge von 160 Zeichen.","Seit 2017 ist es das Doppelte."],
+["In welchem Jahr wurde YouTube gegründet?","",2005,"Das erste Video zeigt den Zoo von San Diego.","Ein Jahr später kaufte Google die Plattform."],
+["In welchem Jahr kam der erste Game Boy auf den Markt?","",1989,"Mit dabei: Tetris.","Im Jahr des Mauerfalls."],
+["Wie viele Zeichen umfasst der ursprüngliche ASCII-Zeichensatz?","Zeichen",128,"Er nutzt 7 Bit.","Eine Zweierpotenz."]],
 "Musik":[
-["Wie viele Tasten hat ein normales Klavier?","Tasten",88,"Zwischen 70 und 100.","Eine gerade Zahl."],
-["Wie viele Sinfonien hat Beethoven vollendet?","Sinfonien",9,"Weniger als 12.","Eine ungerade Zahl."],
-["Wie alt wurde Wolfgang Amadeus Mozart?","Jahre",35,"Jünger als 40.","Eine ungerade Zahl."],
-["In welchem Jahr fand der erste Eurovision Song Contest statt?","",1956,"In den 1950er-Jahren.","Eine gerade Zahl."],
-["Wie oft hat Deutschland den Eurovision Song Contest gewonnen?","Siege",2,"Weniger als 5.","Einmal mit Nicole, einmal mit …"],
-["In welchem Jahr erschien Michael Jacksons Album „Thriller“?","",1982,"In den 1980er-Jahren.","Eine gerade Zahl."],
-["Wie lang ist „Bohemian Rhapsody“ von Queen?","Sekunden",355,"Länger als 5 Minuten.","Unter 6 Minuten."],
-["Wie viele Halbtonschritte hat eine Oktave?","Halbtöne",12,"Mehr als 8.","So viele wie Monate im Jahr."],
-["In welchem Jahr fand das Woodstock-Festival statt?","",1969,"In den 1960er-Jahren.","Im Jahr der ersten Mondlandung."],
-["In welchem Jahr starb Elvis Presley?","",1977,"In den 1970er-Jahren.","Eine ungerade Zahl."]],
+["Wie viele Tasten hat ein normales Klavier?","Tasten",88,"Davon sind 36 schwarz.","Mehr als 80."],
+["Wie viele Sinfonien hat Beethoven vollendet?","Sinfonien",9,"Die letzte enthält die „Ode an die Freude“.","Weniger als zehn."],
+["Wie alt wurde Wolfgang Amadeus Mozart?","Jahre",35,"Geboren 1756.","Gestorben im Jahr, als das Brandenburger Tor fertig wurde."],
+["In welchem Jahr fand der erste Eurovision Song Contest statt?","",1956,"Gastgeber war die Schweiz, in Lugano.","In den 1950ern."],
+["Wie oft hat Deutschland den Eurovision Song Contest gewonnen?","Siege",2,"Einmal mit „Ein bißchen Frieden“.","Zuletzt 2010 in Oslo."],
+["In welchem Jahr erschien „Thriller“, das meistverkaufte Album aller Zeiten?","",1982,"In den 1980ern.","Im selben Jahr gewann Nicole den ESC."],
+["Wie viele Sekunden dauert „Bohemian Rhapsody“ von Queen?","Sekunden",355,"Länger als 5 Minuten.","Knapp unter 6 Minuten."],
+["Wie viele Halbtonschritte hat eine Oktave?","Halbtöne",12,"Zähl auf dem Klavier weiße und schwarze Tasten zusammen.","So viele wie Monate im Jahr."],
+["In welchem Jahr fand das Woodstock-Festival statt?","",1969,"In den 1960ern.","Wenige Wochen nach der ersten Mondlandung."],
+["In welchem Jahr starb Elvis Presley?","",1977,"Er wurde 42 Jahre alt.","In den 1970ern."]],
 "Promis":[
-["Wie viele Jahre war Angela Merkel Bundeskanzlerin?","Jahre",16,"Mehr als 12.","Vier volle Amtszeiten."],
-["Wie viele Jahre regierte Queen Elizabeth II.?","Jahre",70,"Mehr als 60.","Durch 10 teilbar."],
-["Wie alt wurde Albert Einstein?","Jahre",76,"Zwischen 60 und 90.","Eine gerade Zahl."],
-["In welchem Jahr wurde Elon Musk geboren?","",1971,"In den 1970er-Jahren.","Eine ungerade Zahl."],
-["Wie groß ist Dirk Nowitzki?","cm",213,"Über 2 m.","Eine ungerade Zahl."],
-["Wie oft gewann Arnold Schwarzenegger den Titel „Mr. Olympia“?","Titel",7,"Mehr als 4.","Eine ungerade Zahl."],
-["Wie oft wurde Meryl Streep für den Oscar nominiert?","Nominierungen",21,"Mehr als 15.","Eine ungerade Zahl."],
-["Der wievielte US-Präsident war Barack Obama?","",44,"Zwischen 40 und 50.","Beide Ziffern sind gleich."],
-["In welchem Jahr wurde Helene Fischer geboren?","",1984,"In den 1980er-Jahren.","Im Jahr, als Tetris erfunden wurde."]],
+["Wie viele Jahre war Angela Merkel Bundeskanzlerin?","Jahre",16,"Gewählt 2005.","Genauso lange wie Helmut Kohl."],
+["Wie viele Jahre saß Queen Elizabeth II. auf dem Thron?","Jahre",70,"Sie wurde 1952 Königin.","Sie starb 2022."],
+["Wie alt wurde Albert Einstein?","Jahre",76,"Geboren 1879 in Ulm.","Gestorben 1955."],
+["In welchem Jahr wurde Elon Musk geboren?","",1971,"In Pretoria, Südafrika.","In den 1970ern."],
+["Wie viele Zentimeter misst Dirk Nowitzki?","cm",213,"Über 2 Meter.","Fast genau sieben Fuß."],
+["Wie oft gewann Arnold Schwarzenegger den Titel „Mr. Olympia“?","Titel",7,"Seinen ersten holte er 1970.","Sein letzter kam 1980 nach einem Comeback."],
+["Wie oft wurde Meryl Streep für einen Oscar nominiert?","Nominierungen",21,"Rekord für Schauspieler.","Gewonnen hat sie dreimal."],
+["Der wievielte Präsident der USA war Barack Obama?","",44,"Sein Vorgänger: George W. Bush.","Donald Trump war danach der 45."],
+["In welchem Jahr wurde Helene Fischer geboren?","",1984,"In Krasnojarsk, Sibirien.","Im selben Jahr wurde Tetris erfunden."]],
 "Autos":[
-["In welchem Jahr meldete Carl Benz seinen Motorwagen zum Patent an?","",1886,"Im 19. Jahrhundert.","Zehn Jahre vor den ersten Olympischen Spielen der Neuzeit."],
-["Für wie viel wurde 2022 ein Mercedes 300 SLR Uhlenhaut-Coupé verkauft (teuerstes Auto der Welt)?","Mio. €",135,"Über 100 Mio. €.","Die Zahl endet auf 5."],
-["Wie viele VW Käfer wurden insgesamt gebaut?","Mio.",21.5,"Über 15 Mio.","Mehr als 20 Mio."],
-["Welchen Geschwindigkeitsrekord fuhr ein Bugatti Chiron 2019?","km/h",490.48,"Über 400 km/h.","Knapp unter 500 km/h."],
-["In welchem Jahr kam der erste VW Golf auf den Markt?","",1974,"In den 1970er-Jahren.","Eine gerade Zahl."],
-["In welchem Jahr wurde der Porsche 911 vorgestellt?","",1963,"In den 1960er-Jahren.","Im selben Jahr startete die Bundesliga."],
-["In welchem Jahr wurde die erste deutsche Autobahn (Köln–Bonn) eröffnet?","",1932,"Zwischen 1920 und 1940.","Eine gerade Zahl."],
-["Wie viele Ford Model T wurden gebaut?","Mio.",15,"Zwischen 10 und 20 Mio.","Durch 5 teilbar."],
-["Wie oft wurde Michael Schumacher Formel-1-Weltmeister?","Titel",7,"Mehr als 5.","Eine ungerade Zahl."]],
+["In welchem Jahr meldete Carl Benz sein Automobil zum Patent an?","",1886,"Im 19. Jahrhundert.","Im selben Jahr wurde Coca-Cola erfunden."],
+["Für wie viele Millionen Euro wurde 2022 ein Mercedes 300 SLR Uhlenhaut-Coupé verkauft?","Mio. €",135,"Das teuerste Auto, das je verkauft wurde.","Mehr als 100 Millionen."],
+["Wie viele Millionen VW Käfer wurden insgesamt gebaut?","Mio.",21.5,"Gebaut bis 2003 – zuletzt in Mexiko.","Mehr als 20 Millionen."],
+["Mit wie viel km/h stellte ein Bugatti Chiron 2019 seinen Rekord auf?","km/h",490.48,"Als erstes Serienauto schneller als 300 Meilen pro Stunde.","Knapp unter 500 km/h."],
+["In welchem Jahr lief der erste VW Golf vom Band?","",1974,"Er löste den Käfer ab.","Im Jahr der Fußball-WM in Deutschland."],
+["In welchem Jahr wurde der Porsche 911 vorgestellt?","",1963,"Damals hieß er noch 901.","Im selben Jahr startete die Bundesliga."],
+["In welchem Jahr wurde die erste deutsche Autobahn zwischen Köln und Bonn eröffnet?","",1932,"Noch in der Weimarer Republik.","Eröffnet von Konrad Adenauer als Kölner Oberbürgermeister."],
+["Wie viele Millionen Ford Model T wurden gebaut?","Mio.",15,"„Jede Farbe, solange sie schwarz ist.“","Weniger als der VW Käfer (21,5 Mio.)."],
+["Wie oft wurde Michael Schumacher Formel-1-Weltmeister?","Titel",7,"Die ersten beiden mit Benetton.","Fünf davon mit Ferrari in Folge."]],
 "Film & TV":[
-["In welchem Jahr lief der erste „Tatort“?","",1970,"Zwischen 1960 und 1980.","Durch 10 teilbar."],
-["Wie lang ist der Film „Titanic“ von 1997?","Minuten",194,"Über drei Stunden.","Eine gerade Zahl."],
-["Wie hoch ist das Gemälde der Mona Lisa?","cm",77,"Unter 1 m.","Eine ungerade Zahl."],
-["Wie viele Bände hat die Harry-Potter-Hauptreihe?","Bände",7,"Mehr als 5.","Eine ungerade Zahl."],
-["In welchem Jahr kam der erste James-Bond-Film ins Kino?","",1962,"In den 1960er-Jahren.","Eine gerade Zahl."],
-["Wie viele Filme umfasst die Star-Wars-Skywalker-Saga?","Filme",9,"Mehr als 6.","Drei Trilogien."],
-["In welchem Jahr lief die erste reguläre Folge der „Simpsons“?","",1989,"In den 1980er-Jahren.","Im Jahr des Mauerfalls."],
-["In welchem Jahr startete „Die Sendung mit der Maus“?","",1971,"In den 1970er-Jahren.","Eine ungerade Zahl."]],
+["In welchem Jahr lief der erste „Tatort“?","",1970,"Der Titel: „Taxi nach Leipzig“.","Ein glattes Jahrzehnt."],
+["Wie viele Minuten dauert der Film „Titanic“?","Minuten",194,"Über drei Stunden.","Zwischen 190 und 200."],
+["Wie viele Zentimeter hoch ist die Mona Lisa?","cm",77,"Kleiner, als viele denken.","Sie ist 53 cm breit."],
+["Wie viele Bände hat die Harry-Potter-Hauptreihe?","Bände",7,"Je ein Band pro Schuljahr in Hogwarts.","Der letzte wurde in zwei Filme geteilt."],
+["In welchem Jahr kam der erste James-Bond-Film „James Bond jagt Dr. No“ ins Kino?","",1962,"Bond: Sean Connery.","Ein Jahr nach dem Mauerbau."],
+["Wie viele Filme gehören zur Skywalker-Saga von Star Wars?","Filme",9,"Aufgeteilt in Trilogien.","Mehr als sechs."],
+["In welchem Jahr lief die erste reguläre Folge der „Simpsons“ in den USA?","",1989,"In den 1980ern.","Im Jahr des Mauerfalls."],
+["In welchem Jahr startete „Die Sendung mit der Maus“?","",1971,"Im Ersten, sonntags.","In den 1970ern."]],
 "Deutschland":[
-["Wie viele Bundesländer hat Deutschland?","Länder",16,"Mehr als 12.","Eine Zweierpotenz."],
-["Wie groß ist Bayern, das größte Bundesland?","km²",70542,"Über 50.000 km².","Gut ein Fünftel der Fläche Deutschlands."],
-["Wie groß ist Deutschland?","km²",357588,"Zwischen 300.000 und 400.000 km².","Knapp unter 360.000 km²."],
-["Wie groß ist Bremen, das kleinste Bundesland (rund)?","km²",420,"Unter 1.000 km².","Durch 10 teilbar."],
-["Wie viele Einwohner hat Deutschland (rund)?","Mio.",83,"Über 75 Mio.","Eine ungerade Zahl."],
-["Wie lang ist der deutsche Abschnitt des Rheins?","km",865,"Zwischen 700 und 1.000 km.","Die Zahl endet auf 5."],
-["Wie weit erstreckt sich Deutschland von Nord nach Süd (Luftlinie, rund)?","km",876,"Zwischen 700 und 1.000 km.","Eine gerade Zahl."],
-["In welchem Jahr trat das Grundgesetz in Kraft?","",1949,"Nach dem Zweiten Weltkrieg.","Eine ungerade Zahl."],
-["An welchem Tag im Oktober 1990 wurde Deutschland wiedervereinigt?","Tag",3,"In der ersten Oktoberwoche.","Eine ungerade Zahl."],
-["Wie viele Sitze hat der Bundestag seit der Wahlrechtsreform (Wahl 2025)?","Sitze",630,"Über 600.","Durch 10 teilbar."],
-["Wie viele Bundeskanzler hatte die Bundesrepublik bis einschließlich Friedrich Merz?","Kanzler",10,"Weniger als 15.","Durch 5 teilbar."],
-["Seit welchem Jahr sind deutsche Postleitzahlen fünfstellig?","",1993,"In den 1990er-Jahren.","Drei Jahre nach der Wiedervereinigung."],
-["Wie viele der Ostfriesischen Inseln sind bewohnt?","Inseln",7,"Weniger als 10.","Eine ungerade Zahl."],
-["Wie hoch ist der Berliner Fernsehturm?","m",368,"Über 300 m.","Eine gerade Zahl."],
-["In welchem Jahr kam das Euro-Bargeld nach Deutschland?","",2002,"Im 21. Jahrhundert.","Eine gerade Zahl."]],
+["Wie viele Bundesländer hat Deutschland?","Länder",16,"Drei davon sind Stadtstaaten.","Seit 1990 fünf mehr als zuvor."],
+["Wie viele Quadratkilometer ist Bayern groß?","km²",70542,"Das größte Bundesland.","Gut ein Fünftel von Deutschland."],
+["Wie viele Quadratkilometer ist Deutschland groß?","km²",357588,"Zwischen 300.000 und 400.000.","Knapp unter 360.000."],
+["Wie viele Quadratkilometer hat Bremen, das kleinste Bundesland – rund?","km²",420,"Es besteht aus zwei Städten.","Unter 500."],
+["Wie viele Millionen Menschen leben in Deutschland – rund?","Mio.",83,"Mehr als in jedem anderen EU-Land.","Über 80 Millionen."],
+["Wie viele Kilometer fließt der Rhein durch Deutschland?","km",865,"Insgesamt ist er über 1.200 km lang.","Gut zwei Drittel davon in Deutschland."],
+["Wie viele Kilometer misst Deutschland von Nord nach Süd – Luftlinie, rund?","km",876,"Von Sylt bis ins Allgäu.","Weniger als 900 km."],
+["In welchem Jahr trat das Grundgesetz in Kraft?","",1949,"Am 24. Mai.","Vier Jahre nach Kriegsende."],
+["An welchem Tag im Oktober 1990 wurde Deutschland wiedervereinigt?","Tag",3,"Heute ein Feiertag.","In der ersten Oktoberwoche."],
+["Wie viele Sitze hat der Bundestag seit der Wahl 2025?","Sitze",630,"Vorher waren es über 730.","Die Wahlrechtsreform hat die Zahl fest gedeckelt."],
+["Wie viele Bundeskanzler hatte Deutschland bis einschließlich Friedrich Merz?","Kanzler",10,"Der erste: Konrad Adenauer.","Nur eine Frau war darunter."],
+["Seit welchem Jahr haben deutsche Postleitzahlen fünf Stellen?","",1993,"Nach der Wiedervereinigung.","Drei Jahre danach."],
+["Wie viele Ostfriesische Inseln sind bewohnt?","Inseln",7,"Merkspruch: „Welcher Seemann liegt bei Nanni im Bett?“","Weniger als zehn."],
+["Wie viele Meter hoch ist der Berliner Fernsehturm?","m",368,"Das höchste Bauwerk Deutschlands.","Mehr als 350 m."],
+["In welchem Jahr kam das Euro-Bargeld nach Deutschland?","",2002,"Am 1. Januar.","Drei Jahre nach Einführung des Euro als Buchgeld."]],
 "Geographie":[
-["Wie hoch ist die Zugspitze?","m",2962,"Zwischen 2.000 und 4.000 m.","Der Mont Blanc ist gut 1.800 m höher."],
-["Wie viele Staaten Afrikas sind Mitglied der Vereinten Nationen?","Staaten",54,"Mehr als 40, weniger als 60.","Eine gerade Zahl."],
-["Wie hoch ist der Mount Everest nach der Messung von 2020?","m",8849,"Unter 9.000 m.","Die Quersumme ist 29."],
-["Wie groß ist die Fläche des Bodensees?","km²",536,"Zwischen 400 und 700 km².","Die Zahl endet auf 6."],
-["Wie viele Nachbarstaaten hat Deutschland?","Staaten",9,"Mehr als 6.","Eine ungerade Zahl."],
-["Über wie viele Zeitzonen erstreckt sich Russland?","Zeitzonen",11,"Zwischen 8 und 14.","Eine ungerade Zahl."],
-["Wie weit ist es per Luftlinie von Berlin nach München?","km",504,"Zwischen 400 und 600 km.","Knapp über 500 km."]],
+["Wie viele Meter hoch ist die Zugspitze?","m",2962,"Der höchste Berg Deutschlands.","Der Mont Blanc ist gut 1.800 m höher."],
+["Wie viele Staaten Afrikas sind Mitglied der Vereinten Nationen?","Staaten",54,"Mehr als ein Viertel aller UN-Mitglieder.","Mehr als 50."],
+["Wie viele Meter hoch ist der Mount Everest?","m",8849,"Weniger als 9 Kilometer.","2020 neu vermessen: einen Meter mehr als zuvor."],
+["Wie viele Quadratkilometer groß ist der Bodensee?","km²",536,"Drei Länder teilen sich das Ufer.","Größer als Bremen (rund 420 km²)."],
+["Wie viele Nachbarländer hat Deutschland?","Staaten",9,"Im Norden nur eins: Dänemark.","Weniger als zehn."],
+["Über wie viele Zeitzonen erstreckt sich Russland?","Zeitzonen",11,"Mehr als die USA.","Von Kaliningrad bis Kamtschatka: zweistellig."],
+["Wie viele Kilometer sind es per Luftlinie von Berlin nach München?","km",504,"Mit dem schnellsten ICE rund vier Stunden.","Etwas mehr als 500 km."]],
 "Bauwerke":[
-["Wie hoch ist der Burj Khalifa in Dubai?","m",828,"Über 700 m.","Die Zahl endet auf 8."],
-["Wie hoch ist der Eiffelturm heute einschließlich Antenne?","m",330,"Über 300 m.","Durch 10 teilbar."],
-["Wie hoch ist der Kölner Dom?","m",157,"Zwischen 120 und 180 m.","Die Zahl endet auf 7."],
-["Wie hoch ist die Freiheitsstatue ohne Sockel?","m",46,"Unter 60 m.","Mit Sockel ist sie gut doppelt so hoch."],
+["Wie viele Meter hoch ist der Burj Khalifa in Dubai?","m",828,"Das höchste Gebäude der Welt.","Mehr als doppelt so hoch wie der Berliner Fernsehturm."],
+["Wie viele Meter misst der Eiffelturm heute – mit Antenne?","m",330,"Gebaut zur Weltausstellung 1889.","Über 300 m."],
+["Wie viele Meter hoch sind die Türme des Kölner Doms?","m",157,"Von 1880 bis 1884 das höchste Gebäude der Welt.","Zwischen 150 und 160."],
+["Wie viele Meter hoch ist die Freiheitsstatue – ohne Sockel?","m",46,"Ein Geschenk Frankreichs von 1886.","Mit Sockel ist sie gut doppelt so hoch."],
 ["In welchem Jahr wurde das Brandenburger Tor fertiggestellt?","",1791,"Im 18. Jahrhundert.","Im Todesjahr Mozarts."],
-["Wie hoch war die Cheops-Pyramide ursprünglich?","m",146.6,"Über 120 m.","Knapp unter 150 m."],
-["In welchem Jahr wurde die Golden Gate Bridge eröffnet?","",1937,"In den 1930er-Jahren.","Eine ungerade Zahl."]],
+["Wie viele Meter hoch war die Cheops-Pyramide ursprünglich?","m",146.6,"Fast 4.000 Jahre lang das höchste Bauwerk der Welt.","Knapp unter 150 m."],
+["In welchem Jahr wurde die Golden Gate Bridge eröffnet?","",1937,"In den 1930ern.","Fünf Jahre nach der ersten deutschen Autobahn."]],
 "Wissenschaft & Weltraum":[
-["Bei wie viel Grad Fahrenheit siedet Wasser auf Meereshöhe?","°F",212,"Über 150 °F.","Eine gerade Zahl."],
-["Wie viele chemische Elemente sind derzeit benannt?","Elemente",118,"Über 100.","Eine gerade Zahl."],
-["Bei wie viel Grad Celsius schmilzt reines Eisen?","°C",1538,"Zwischen 1.200 und 1.800 °C.","Eine gerade Zahl."],
-["Wie groß ist die mittlere Entfernung zwischen Erde und Mond?","km",384400,"Zwischen 300.000 und 450.000 km.","Die Zahl endet auf 00."],
-["Wie schnell ist das Licht im Vakuum?","km/s",299792,"Über 250.000 km/s.","Knapp unter 300.000 km/s."],
-["Wie viele Planeten hat unser Sonnensystem?","Planeten",8,"Weniger als 10.","Seit 2006 einer weniger als vorher."],
-["In welchem Jahr landeten erstmals Menschen auf dem Mond?","",1969,"In den 1960er-Jahren.","Im Jahr des Woodstock-Festivals."],
-["Wie weit ist die Erde im Mittel von der Sonne entfernt?","Mio. km",149.6,"Über 100 Mio. km.","Knapp unter 150 Mio. km."],
-["Wie viele Erdtage dauert ein Jahr auf dem Mars?","Tage",687,"Mehr als ein Erdjahr.","Weniger als zwei Erdjahre."],
-["In welchem Jahr flog Juri Gagarin als erster Mensch ins All?","",1961,"In den 1960er-Jahren.","Im Jahr des Mauerbaus."]],
+["Bei wie viel Grad Fahrenheit kocht Wasser?","°F",212,"Gefrieren tut es bei 32 °F.","Über 200."],
+["Wie viele chemische Elemente sind heute bekannt und benannt?","Elemente",118,"Das schwerste heißt Oganesson.","Über 100."],
+["Bei wie viel Grad Celsius schmilzt reines Eisen?","°C",1538,"Heißer als die meiste Lava.","Über 1.500."],
+["Wie viele Kilometer ist der Mond im Mittel von der Erde entfernt?","km",384400,"Licht braucht dafür gut eine Sekunde.","Knapp zehnmal der Erdumfang."],
+["Wie viele Kilometer legt Licht in einer Sekunde zurück?","km/s",299792,"In einer Sekunde rund 7,5-mal um die Erde.","Knapp unter 300.000."],
+["Wie viele Planeten hat unser Sonnensystem?","Planeten",8,"Seit 2006 einer weniger als vorher.","Weniger als zehn."],
+["In welchem Jahr betrat der erste Mensch den Mond?","",1969,"Neil Armstrong, Apollo 11.","Im Sommer von Woodstock."],
+["Wie viele Millionen Kilometer ist die Erde im Mittel von der Sonne entfernt?","Mio. km",149.6,"Sonnenlicht braucht rund 8 Minuten zu uns.","Knapp unter 150 Millionen."],
+["Wie viele Erdtage dauert ein Jahr auf dem Mars?","Tage",687,"Fast doppelt so lang wie unser Jahr.","Zwischen 650 und 700."],
+["In welchem Jahr flog Juri Gagarin als erster Mensch ins All?","",1961,"Acht Jahre vor der Mondlandung.","Im Jahr des Mauerbaus."]],
 "Essen & Trinken":[
-["In welchem Jahr fand das erste Oktoberfest statt?","",1810,"Im 19. Jahrhundert.","Durch 10 teilbar."],
-["In welchem Jahr wurde das Bayerische Reinheitsgebot erlassen?","",1516,"Im 16. Jahrhundert.","Ein Jahr vor Luthers Thesen."],
-["In welchem Jahr kam Nutella unter diesem Namen auf den Markt?","",1964,"In den 1960er-Jahren.","Eine gerade Zahl."],
-["In welchem Jahr wurde Haribo gegründet?","",1920,"Zwischen 1900 und 1950.","Durch 10 teilbar."],
-["In welchem Jahr wurde Coca-Cola erfunden?","",1886,"Im 19. Jahrhundert.","Im selben Jahr wie Benz' Motorwagen-Patent."],
+["In welchem Jahr fand das erste Oktoberfest statt?","",1810,"Anlass war eine königliche Hochzeit.","Im 19. Jahrhundert."],
+["In welchem Jahr wurde das Bayerische Reinheitsgebot erlassen?","",1516,"Erlaubt waren nur Wasser, Gerste und Hopfen.","Ein Jahr vor Luthers Thesen."],
+["In welchem Jahr kam Nutella unter diesem Namen auf den Markt?","",1964,"Erfunden von Ferrero in Italien.","In den 1960ern."],
+["In welchem Jahr wurde Haribo gegründet?","",1920,"Der Name steckt drin: Hans Riegel, Bonn.","Nach dem Ersten Weltkrieg."],
+["In welchem Jahr wurde Coca-Cola erfunden?","",1886,"Zuerst in einer Apotheke in Atlanta verkauft.","Im selben Jahr wie Benz' Motorwagen-Patent."],
 ["In welchem Jahr erfand Herta Heuwer in Berlin die Currywurst?","",1949,"Nach dem Zweiten Weltkrieg.","Im Gründungsjahr der Bundesrepublik."]],
 "Alltag & Spiel":[
-["Wie viele Augen zeigt ein normaler Würfel insgesamt auf allen Seiten?","Augen",21,"Zwischen 15 und 25.","Eine ungerade Zahl."],
-["Mit wie vielen Karten wird Skat gespielt?","Karten",32,"Zwischen 25 und 40.","Eine Zweierpotenz."],
-["Wie viele Felder hat die Laufbahn bei „Mensch ärgere Dich nicht“ (ohne Start- und Zielfelder)?","Felder",40,"Zwischen 30 und 50.","Durch 10 teilbar."],
-["In welchem Jahr erfand Ernő Rubik seinen Zauberwürfel?","",1974,"In den 1970er-Jahren.","Im selben Jahr kam der erste VW Golf."],
-["In welchem Jahr wurde Tetris erfunden?","",1984,"In den 1980er-Jahren.","Eine gerade Zahl."]]
+["Wie viele Augen hat ein normaler Würfel – alle Seiten zusammen?","Augen",21,"Gegenüberliegende Seiten ergeben immer 7.","Zwischen 20 und 25."],
+["Mit wie vielen Karten wird Skat gespielt?","Karten",32,"Jeder der drei Spieler bekommt zehn.","Zwei liegen im Skat."],
+["Wie viele Felder hat die Laufbahn bei „Mensch ärgere Dich nicht“ – ohne Start- und Zielfelder?","Felder",40,"Ausgelegt für vier Spieler.","Je Spieler ein Viertel – zehn Felder."],
+["In welchem Jahr erfand Ernő Rubik den Zauberwürfel?","",1974,"In Budapest.","Im Jahr der Fußball-WM in Deutschland."],
+["In welchem Jahr wurde Tetris erfunden?","",1984,"In Moskau.","In den 1980ern."]]
 };
 const Q=[];for(const c in RAW)for(const [q,u,a,h1,h2] of RAW[c])Q.push({c,q,u,a,h:[h1,h2]});
 const CATS=Object.keys(RAW);
@@ -575,8 +575,8 @@ function homeHTML(){
   return `<div class="wrap"><div class="hero">
   <svg viewBox="0 0 220 180" role="img" aria-label="Chipstapel mit Fragezeichen">
     <ellipse cx="110" cy="166" rx="92" ry="12" fill="#0008"/>
-    ${[0,1,2,3,4,5].map(k=>`<g transform="translate(0 ${-k*16})"><ellipse cx="80" cy="150" rx="52" ry="16" fill="#c98d00"/><rect x="28" y="140" width="104" height="10" fill="#c98d00"/><ellipse cx="80" cy="140" rx="52" ry="16" fill="#ffc83d"/><ellipse cx="80" cy="140" rx="34" ry="10" fill="none" stroke="#fff" stroke-dasharray="6 6" stroke-width="3"/></g>`).join("")}
-    ${[0,1,2].map(k=>`<g transform="translate(0 ${-k*16})"><ellipse cx="160" cy="156" rx="44" ry="14" fill="#b8322a"/><rect x="116" y="148" width="88" height="8" fill="#b8322a"/><ellipse cx="160" cy="148" rx="44" ry="14" fill="#ff5a4e"/><ellipse cx="160" cy="148" rx="28" ry="8" fill="none" stroke="#fff" stroke-dasharray="5 5" stroke-width="3"/></g>`).join("")}
+    ${[0,1,2,3,4,5].map(k=>`<g transform="translate(0 ${-k*16})"><ellipse cx="80" cy="150" rx="52" ry="16" fill="#a84a00"/><rect x="28" y="140" width="104" height="10" fill="#a84a00"/><ellipse cx="80" cy="140" rx="52" ry="16" fill="#ff8a1f"/><ellipse cx="80" cy="140" rx="34" ry="10" fill="none" stroke="#fff" stroke-dasharray="6 6" stroke-width="3"/></g>`).join("")}
+    ${[0,1,2].map(k=>`<g transform="translate(0 ${-k*16})"><ellipse cx="160" cy="156" rx="44" ry="14" fill="#5a5a5a"/><rect x="116" y="148" width="88" height="8" fill="#5a5a5a"/><ellipse cx="160" cy="148" rx="44" ry="14" fill="#e8e8e8"/><ellipse cx="160" cy="148" rx="28" ry="8" fill="none" stroke="#0b0b0b" stroke-dasharray="5 5" stroke-width="3"/></g>`).join("")}
     <text x="160" y="96" font-family="Archivo Black,sans-serif" font-size="72" fill="#fff" text-anchor="middle">?</text>
   </svg>
   <div><h2>Schätzen, setzen, bluffen.</h2>
