@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schätzpoker live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#1b2fd1,#0c1566);--deep:light-dark(#13229e,#080f4a);--panel:light-dark(#ffffff,#141c5c);
+--ink:light-dark(#0d1238,#eef0ff);--on:#ffffff;--gold:#ffc83d;--goldd:#c98d00;--coral:#ff5a4e;--mute:light-dark(#5b6290,#a9b0e6);--line:light-dark(#dfe2f5,#26307a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:800}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+input{font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(16px,4vw) 40px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(16px,4vw);background:var(--deep)}
+header h1{font-size:clamp(26px,4vw,40px)}
+header .meta{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-weight:600}
+.pill{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.chipico{display:inline-block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a6,var(--gold) 45%,var(--goldd));border:3px dashed #fff8}
+.gold{background:var(--gold);color:#1a1400}
+.coral{background:var(--coral);color:#fff}
+.ghost{background:rgba(255,255,255,.14);color:var(--on)}
+.dark{background:var(--deep);color:#fff}
+.card{background:var(--panel);color:var(--ink);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 0 var(--deep)}
+.cat{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.q{font-size:clamp(28px,4.4vw,56px);margin:16px 0 8px}
+.unit{color:var(--mute);font-weight:600;font-size:18px}
+.hints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:560px){.hints{grid-template-columns:minmax(0,1fr)}}
+.hint{border-radius:16px;padding:16px 18px;min-height:100px;border:2px dashed var(--line);color:var(--mute)}
+.hint b{display:block;font-size:14px}
+.hint.on{border:0;background:var(--gold);color:#1a1400}
+.hint.on b{color:#5a4300}
+.hint p{margin:4px 0 0;font-weight:800;font-size:clamp(18px,2.2vw,26px);line-height:1.25}
+.ans{font-family:"Archivo Black",sans-serif;font-size:clamp(44px,8vw,96px);color:var(--coral);line-height:1;margin:20px 0 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 4px;padding:0;list-style:none}
+.steps li{flex:1 1 110px;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;font-weight:600;font-size:14px;line-height:1.2}
+.steps li.now{background:var(--gold);color:#1a1400;font-weight:800}
+.steps li.done{opacity:.55}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.big{font-size:18px;padding:14px 26px}
+.muted{color:var(--mute)}
+.small{font-size:14px;opacity:.85}
+.setup{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media(max-width:820px){.setup{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:600;font-size:15px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cats label{display:flex;align-items:center;gap:8px;background:light-dark(#eef0ff,#1d2670);padding:8px 12px;border-radius:999px;min-height:44px;cursor:pointer}
+.cats input{width:20px;min-height:0;height:20px;accent-color:var(--coral)}
+.rules{margin:10px 0 0;padding-left:20px}.rules li{margin:6px 0}
+.err{color:var(--coral);font-weight:800;min-height:24px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
+.hero svg{width:clamp(120px,22vw,220px);height:auto}
+.hero h2{font-size:clamp(32px,5vw,52px)}
+.hero p{font-size:17px;max-width:62ch;margin:10px 0 0;opacity:.92}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr)}}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
+.mode{text-align:left;background:var(--panel);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 8px 0 var(--deep)}
+.mode h3{font-size:26px;margin-bottom:6px}
+.mode span{font-weight:400;color:var(--mute)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.cmp div{display:grid;gap:6px}
+.res{display:grid;gap:8px;margin-top:14px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-radius:12px;background:light-dark(#f1f3ff,#1d2670)}
+.rr.win{background:var(--gold);color:#1a1400}
+/* Handy */
+.phone{max-width:520px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:16px}
+.seal{border-radius:24px;padding:28px 20px;text-align:center;background:var(--panel);color:var(--ink);box-shadow:0 10px 0 var(--deep)}
+.seal .num{font-family:"Archivo Black",sans-serif;font-size:clamp(48px,16vw,96px);line-height:1;color:var(--coral);overflow-wrap:anywhere;margin:10px 0}
+.seal .lock{font-family:"Archivo Black",sans-serif;font-size:40px;letter-spacing:6px;margin:14px 0;color:var(--mute)}
+.phone input{font-size:28px;min-height:64px;text-align:center;font-weight:800}
+.phone button{width:100%;font-size:20px;min-height:60px}
+.rnd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rnd b{font-family:"Archivo Black",sans-serif;font-size:28px}
+.rnd button{width:auto;min-height:48px;font-size:16px}
+.codebox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}
+@media(max-width:600px){.codebox{grid-template-columns:minmax(0,1fr)}}
+.code{font-family:"Archivo Black",sans-serif;font-size:clamp(44px,9vw,72px);letter-spacing:6px;line-height:1;color:var(--coral)}
+.lnk{font-weight:600;overflow-wrap:anywhere;margin:4px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#9aa0c8;margin-right:8px;vertical-align:1px}
+.dot.on{background:#22c55e}
+.seats{display:grid;gap:6px;margin-top:10px}
+.seat{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:light-dark(#f1f3ff,#1d2670)}
+.tag{font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:light-dark(#dfe2f5,#2c3790);white-space:nowrap}
+.tag.ok{background:#22c55e;color:#04210f}.tag.raus{background:var(--coral);color:#fff}
+.phone .steps li{flex:1 1 90px;font-size:12px}
+.phone .q{font-size:clamp(24px,7vw,34px)}
+.phone .card{box-shadow:0 6px 0 var(--deep)}
+.seal label{text-align:left;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.hint.on,.ans{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.92)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header>
+  <span class="chipico" aria-hidden="true"></span>
+  <h1>Schätzpoker</h1>
+  <div class="meta" id="meta"></div>
+</header>
+<main id="app"><p class="wrap">Lädt …</p></main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const RAW={
+"Fußball":[
+["Wie oft wurde Brasilien Fußball-Weltmeister der Männer?","Titel",5,"Mindestens 3-mal.","Öfter als Deutschland."],
+["Wie oft wurde Deutschland Fußball-Weltmeister der Männer?","Titel",4,"Weniger als Brasilien.","Eine gerade Zahl."],
+["Wie breit ist ein Fußballtor (innen, Pfosten zu Pfosten)?","cm",732,"Zwischen 6 und 8 m.","Eine gerade Zahl."],
+["In welchem Jahr startete die erste Bundesliga-Saison?","",1963,"Nach 1950.","Im selben Jahr wurde der Porsche 911 vorgestellt."],
+["Wie hoch war die Ablöse für Neymar beim Wechsel zu Paris Saint-Germain 2017?","Mio. €",222,"Über 150 Mio. €.","Alle drei Ziffern sind gleich."],
+["Wie viele WM-Tore erzielte Miroslav Klose insgesamt?","Tore",16,"Mehr als 12.","Einer mehr als der Brasilianer Ronaldo (15)."],
+["Wie viele Bundesliga-Tore erzielte Gerd Müller?","Tore",365,"Zwischen 300 und 400.","So viele wie Tage im Jahr."],
+["Wie viele Bundesliga-Tore schoss Robert Lewandowski in der Rekordsaison 2020/21?","Tore",41,"Mehr als 35.","Einer mehr als Gerd Müllers alter Rekord."],
+["Wie lang ist das Spielfeld bei Länderspielen nach FIFA-Empfehlung?","m",105,"Zwischen 90 und 120 m.","Eine ungerade Zahl."],
+["Wie viele Tore fielen insgesamt im WM-Halbfinale 2014 Brasilien gegen Deutschland?","Tore",8,"Mehr als 6.","Eine gerade Zahl."],
+["Wie viele Mannschaften nehmen an der WM 2026 teil?","Teams",48,"Mehr als 32.","Ein Vielfaches von 16."],
+["In welchem Jahr wurde der DFB gegründet?","",1900,"Um die Jahrhundertwende.","Durch 100 teilbar."],
+["Wie weit ist der Elfmeterpunkt von der Torlinie entfernt?","m",11,"Zwischen 9 und 13 m.","So viele, wie ein Team Spieler auf dem Feld hat."]],
+"Sport":[
+["Wie lang ist ein Marathon?","m",42195,"Über 40 km.","Die Zahl endet auf 5."],
+["In welcher Höhe hängt ein Basketballkorb?","cm",305,"Über 3 m.","Die Zahl endet auf 5."],
+["Wie schnell lief Usain Bolt beim 100-m-Weltrekord 2009?","Sekunden",9.58,"Unter 10 Sekunden.","Mehr als 9,5 Sekunden."],
+["In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt?","",1896,"Im 19. Jahrhundert.","Ein Schaltjahr."],
+["Wie hoch ist ein Tennisnetz in der Mitte?","cm",91.4,"Unter 1 m.","Über 90 cm."],
+["Welchen Durchmesser hat ein Golfloch?","cm",10.8,"Zwischen 5 und 15 cm.","Etwas mehr als 10 cm."],
+["Wie weit reicht der Weitsprung-Weltrekord der Männer (Mike Powell, 1991)?","m",8.95,"Zwischen 8 und 10 m.","Knapp unter 9 m."],
+["Wie hoch liegt der Hochsprung-Weltrekord der Männer (Javier Sotomayor)?","m",2.45,"Über 2,30 m.","In Zentimetern endet die Zahl auf 5."],
+["Wie viele olympische Goldmedaillen gewann Michael Phelps?","Medaillen",23,"Über 20.","Eine ungerade Zahl."],
+["In welchem Jahr fand die erste Tour de France statt?","",1903,"Anfang des 20. Jahrhunderts.","Drei Jahre nach der Gründung des DFB."],
+["In welcher Höhe hängt beim Darts die Mitte der Scheibe (Bullseye)?","cm",173,"Zwischen 1,60 und 1,90 m.","Eine ungerade Zahl."],
+["Wie viele Grand-Slam-Titel im Einzel gewann Steffi Graf?","Titel",22,"Mehr als 15.","Eine gerade Zahl."],
+["Wie breit ist ein Handballtor?","cm",300,"Unter 4 m.","Ein glatter Meterwert."],
+["Wie hoch ist das Volleyballnetz bei den Männern?","cm",243,"Zwischen 2,20 und 2,60 m.","Eine ungerade Zahl."],
+["Welchen Durchmesser hat ein Eishockey-Puck?","cm",7.62,"Zwischen 5 und 10 cm.","Genau 3 Zoll."],
+["Wie weit steht ein Dartspieler von der Scheibe entfernt (Abwurflinie, waagerecht)?","cm",237,"Zwischen 2 und 3 m.","Eine ungerade Zahl."]],
+"Historie":[
+["In welchem Jahr wurde die Magna Carta besiegelt?","",1215,"Im 13. Jahrhundert.","Eine ungerade Zahl."],
+["In welchem Jahr wurde der Westfälische Frieden geschlossen?","",1648,"Im 17. Jahrhundert.","Er beendete den Dreißigjährigen Krieg."],
+["In welchem Jahr sank die Titanic?","",1912,"Im 20. Jahrhundert.","Vor dem Ersten Weltkrieg."],
+["Wie viele Jahre dauerte der Hundertjährige Krieg (1337 bis …)?","Jahre",116,"Länger als 100 Jahre.","Eine gerade Zahl."],
+["In welchem Jahr wurde die Universität Heidelberg gegründet?","",1386,"Im 14. Jahrhundert.","Die Zahl endet auf 6."],
+["In welchem Jahr v. Chr. wurde Rom der Sage nach gegründet?","Jahr v. Chr.",753,"Zwischen 500 und 1.000 v. Chr.","Eine ungerade Zahl."],
+["In welchem Jahr wurde Karl der Große zum Kaiser gekrönt?","",800,"Zwischen 700 und 900.","Ein glattes Jahrhundert."],
+["In welchem Jahr veröffentlichte Martin Luther seine 95 Thesen?","",1517,"Im 16. Jahrhundert.","Ein Jahr nach dem Bayerischen Reinheitsgebot."],
+["In welchem Jahr wurde die Berliner Mauer gebaut?","",1961,"Nach 1955.","Eine ungerade Zahl."],
+["Wie viele Jahre bestand die DDR?","Jahre",41,"Mehr als 35.","Eine ungerade Zahl."],
+["In welchem Jahr erreichte Kolumbus Amerika?","",1492,"Im 15. Jahrhundert.","Eine gerade Zahl."]],
+"Geld":[
+["Für wie viel wurde Leonardos „Salvator Mundi“ 2017 versteigert?","Mio. $",450.3,"Das teuerste je versteigerte Gemälde.","Zwischen 400 und 500 Mio. $."],
+["Wie viel kostete das erste iPhone 2007 in den USA (4 GB)?","$",499,"Unter 600 $.","Ein Dollar unter einem runden Betrag."],
+["Wie viel kostete das Deutschlandticket bei seinem Start 2023 im Monat?","€",49,"Unter 60 €.","Eine ungerade Zahl."],
+["Wie viele D-Mark entsprachen 1 Euro beim festen Umrechnungskurs?","DM",1.95583,"Zwischen 1,5 und 2,5.","Knapp unter 2."],
+["Wie hoch ist der Rundfunkbeitrag seit August 2021 im Monat?","€",18.36,"Zwischen 15 und 20 €.","Mehr als 18 €."],
+["Wie hoch war der gesetzliche Mindestlohn bei seiner Einführung 2015?","€ pro Stunde",8.5,"Unter 10 €.","Genau ein halber Euro über einem glatten Betrag."],
+["Wie viele Bitcoin zahlte ein Programmierer 2010 für zwei Pizzen?","Bitcoin",10000,"Mehr als 1.000.","Eine glatte Zehnerpotenz."],
+["Für wie viel kaufte Elon Musk 2022 Twitter?","Mrd. $",44,"Zwischen 30 und 60 Mrd. $.","Beide Ziffern sind gleich."],
+["Für wie viel kaufte Facebook 2014 WhatsApp (rund)?","Mrd. $",19,"Zwischen 10 und 30 Mrd. $.","Eine ungerade Zahl."],
+["Für wie viel kauften die USA 1867 Alaska von Russland?","Mio. $",7.2,"Unter 10 Mio. $.","Mehr als 7 Mio. $."]],
+"Tiere":[
+["Wie viele Herzen hat ein Oktopus?","Herzen",3,"Mehr als eins.","Eine ungerade Zahl."],
+["Wie viele Augen hat eine Honigbiene?","Augen",5,"Mehr als 2.","Eine ungerade Zahl."],
+["Wie viele Halswirbel hat eine Giraffe?","Wirbel",7,"Weniger als 10.","Genauso viele wie ein Mensch."],
+["Wie viele Monate dauert die Tragzeit eines Afrikanischen Elefanten ungefähr?","Monate",22,"Mehr als 18 Monate.","Knapp zwei Jahre."],
+["Wie viele Beine hat ein Hummer (Scheren mitgezählt)?","Beine",10,"Mehr als 6.","Eine gerade Zahl."],
+["Wie viele Zähne hat ein erwachsener Hund?","Zähne",42,"Mehr als ein Mensch (32).","Eine gerade Zahl."],
+["Wie viele Zehen hat eine Katze insgesamt?","Zehen",18,"Zwischen 15 und 20.","Vorne mehr als hinten."],
+["Wie schnell kann ein Strauß laufen (rund)?","km/h",70,"Über 50 km/h.","Durch 10 teilbar."],
+["Wie schwer kann ein Afrikanischer Elefantenbulle werden (rund)?","Tonnen",6,"Mehr als 4 Tonnen.","Eine gerade Zahl."],
+["Wie viele Mägen (Magenabschnitte) hat eine Kuh?","Mägen",4,"Mehr als 2.","Eine gerade Zahl."]],
+"Anatomie":[
+["Wie viele Knochen hat ein erwachsener Mensch?","Knochen",206,"Zwischen 150 und 250.","Eine gerade Zahl."],
+["Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?","Zähne",32,"Zwischen 25 und 40.","Eine Zweierpotenz."],
+["Wie groß war Robert Wadlow, der größte Mensch der Geschichte?","cm",272,"Über 2,50 m.","Eine gerade Zahl."],
+["Wie viele Rippenpaare hat ein Mensch normalerweise?","Paare",12,"Mehr als 10.","So viele wie Monate im Jahr."],
+["Wie viele Milchzähne hat ein Kind?","Zähne",20,"Weniger als 25.","Durch 10 teilbar."],
+["Wie viele Chromosomen hat eine menschliche Körperzelle?","Chromosomen",46,"Zwischen 40 und 50.","Eine gerade Zahl."],
+["Wie viele Lungenlappen hat ein Mensch insgesamt?","Lappen",5,"Rechts mehr als links.","Eine ungerade Zahl."],
+["Wie viele Knochen hat eine menschliche Hand (mit Handwurzel)?","Knochen",27,"Mehr als 20.","Eine ungerade Zahl."],
+["Wie viel Blut hat ein Erwachsener ungefähr?","Liter",5,"Zwischen 3 und 8 Liter.","Eine ungerade Zahl."]],
+"Technik":[
+["In welchem Jahr kam das erste iPhone auf den Markt?","",2007,"Im 21. Jahrhundert.","Eine ungerade Zahl."],
+["In welchem Jahr wurde die erste SMS verschickt?","",1992,"In den 1990er-Jahren.","Eine gerade Zahl."],
+["In welchem Jahr wurde Google gegründet?","",1998,"In den 1990er-Jahren.","Zwei Jahre vor der Jahrtausendwende."],
+["In welchem Jahr wurde das World Wide Web öffentlich zugänglich?","",1991,"Zwischen 1985 und 1995.","Ein Jahr nach der Wiedervereinigung."],
+["In welchem Jahr stellte Konrad Zuse den Z3 fertig, den ersten funktionsfähigen Computer?","",1941,"In der ersten Hälfte des 20. Jahrhunderts.","Während des Zweiten Weltkriegs."],
+["In welchem Jahr wurde Apple gegründet?","",1976,"In den 1970er-Jahren.","Eine gerade Zahl."],
+["Wie viel Speicher hatte eine 3,5-Zoll-HD-Diskette?","MB",1.44,"Unter 2 MB.","Mehr als 1,4 MB."],
+["Wie viele Zeichen durfte ein Tweet bis 2017 höchstens haben?","Zeichen",140,"Zwischen 100 und 200.","Die Hälfte des heutigen Limits."],
+["In welchem Jahr wurde YouTube gegründet?","",2005,"Im 21. Jahrhundert.","Zwei Jahre vor dem ersten iPhone."],
+["In welchem Jahr erschien der erste Game Boy?","",1989,"In den 1980er-Jahren.","Im Jahr des Mauerfalls."],
+["Wie viele Zeichen umfasst der ursprüngliche ASCII-Zeichensatz?","Zeichen",128,"Zwischen 100 und 200.","Eine Zweierpotenz."]],
+"Musik":[
+["Wie viele Tasten hat ein normales Klavier?","Tasten",88,"Zwischen 70 und 100.","Eine gerade Zahl."],
+["Wie viele Sinfonien hat Beethoven vollendet?","Sinfonien",9,"Weniger als 12.","Eine ungerade Zahl."],
+["Wie alt wurde Wolfgang Amadeus Mozart?","Jahre",35,"Jünger als 40.","Eine ungerade Zahl."],
+["In welchem Jahr fand der erste Eurovision Song Contest statt?","",1956,"In den 1950er-Jahren.","Eine gerade Zahl."],
+["Wie oft hat Deutschland den Eurovision Song Contest gewonnen?","Siege",2,"Weniger als 5.","Einmal mit Nicole, einmal mit …"],
+["In welchem Jahr erschien Michael Jacksons Album „Thriller“?","",1982,"In den 1980er-Jahren.","Eine gerade Zahl."],
+["Wie lang ist „Bohemian Rhapsody“ von Queen?","Sekunden",355,"Länger als 5 Minuten.","Unter 6 Minuten."],
+["Wie viele Halbtonschritte hat eine Oktave?","Halbtöne",12,"Mehr als 8.","So viele wie Monate im Jahr."],
+["In welchem Jahr fand das Woodstock-Festival statt?","",1969,"In den 1960er-Jahren.","Im Jahr der ersten Mondlandung."],
+["In welchem Jahr starb Elvis Presley?","",1977,"In den 1970er-Jahren.","Eine ungerade Zahl."]],
+"Promis":[
+["Wie viele Jahre war Angela Merkel Bundeskanzlerin?","Jahre",16,"Mehr als 12.","Vier volle Amtszeiten."],
+["Wie viele Jahre regierte Queen Elizabeth II.?","Jahre",70,"Mehr als 60.","Durch 10 teilbar."],
+["Wie alt wurde Albert Einstein?","Jahre",76,"Zwischen 60 und 90.","Eine gerade Zahl."],
+["In welchem Jahr wurde Elon Musk geboren?","",1971,"In den 1970er-Jahren.","Eine ungerade Zahl."],
+["Wie groß ist Dirk Nowitzki?","cm",213,"Über 2 m.","Eine ungerade Zahl."],
+["Wie oft gewann Arnold Schwarzenegger den Titel „Mr. Olympia“?","Titel",7,"Mehr als 4.","Eine ungerade Zahl."],
+["Wie oft wurde Meryl Streep für den Oscar nominiert?","Nominierungen",21,"Mehr als 15.","Eine ungerade Zahl."],
+["Der wievielte US-Präsident war Barack Obama?","",44,"Zwischen 40 und 50.","Beide Ziffern sind gleich."],
+["In welchem Jahr wurde Helene Fischer geboren?","",1984,"In den 1980er-Jahren.","Im Jahr, als Tetris erfunden wurde."]],
+"Autos":[
+["In welchem Jahr meldete Carl Benz seinen Motorwagen zum Patent an?","",1886,"Im 19. Jahrhundert.","Zehn Jahre vor den ersten Olympischen Spielen der Neuzeit."],
+["Für wie viel wurde 2022 ein Mercedes 300 SLR Uhlenhaut-Coupé verkauft (teuerstes Auto der Welt)?","Mio. €",135,"Über 100 Mio. €.","Die Zahl endet auf 5."],
+["Wie viele VW Käfer wurden insgesamt gebaut?","Mio.",21.5,"Über 15 Mio.","Mehr als 20 Mio."],
+["Welchen Geschwindigkeitsrekord fuhr ein Bugatti Chiron 2019?","km/h",490.48,"Über 400 km/h.","Knapp unter 500 km/h."],
+["In welchem Jahr kam der erste VW Golf auf den Markt?","",1974,"In den 1970er-Jahren.","Eine gerade Zahl."],
+["In welchem Jahr wurde der Porsche 911 vorgestellt?","",1963,"In den 1960er-Jahren.","Im selben Jahr startete die Bundesliga."],
+["In welchem Jahr wurde die erste deutsche Autobahn (Köln–Bonn) eröffnet?","",1932,"Zwischen 1920 und 1940.","Eine gerade Zahl."],
+["Wie viele Ford Model T wurden gebaut?","Mio.",15,"Zwischen 10 und 20 Mio.","Durch 5 teilbar."],
+["Wie oft wurde Michael Schumacher Formel-1-Weltmeister?","Titel",7,"Mehr als 5.","Eine ungerade Zahl."]],
+"Film & TV":[
+["In welchem Jahr lief der erste „Tatort“?","",1970,"Zwischen 1960 und 1980.","Durch 10 teilbar."],
+["Wie lang ist der Film „Titanic“ von 1997?","Minuten",194,"Über drei Stunden.","Eine gerade Zahl."],
+["Wie hoch ist das Gemälde der Mona Lisa?","cm",77,"Unter 1 m.","Eine ungerade Zahl."],
+["Wie viele Bände hat die Harry-Potter-Hauptreihe?","Bände",7,"Mehr als 5.","Eine ungerade Zahl."],
+["In welchem Jahr kam der erste James-Bond-Film ins Kino?","",1962,"In den 1960er-Jahren.","Eine gerade Zahl."],
+["Wie viele Filme umfasst die Star-Wars-Skywalker-Saga?","Filme",9,"Mehr als 6.","Drei Trilogien."],
+["In welchem Jahr lief die erste reguläre Folge der „Simpsons“?","",1989,"In den 1980er-Jahren.","Im Jahr des Mauerfalls."],
+["In welchem Jahr startete „Die Sendung mit der Maus“?","",1971,"In den 1970er-Jahren.","Eine ungerade Zahl."]],
+"Deutschland":[
+["Wie viele Bundesländer hat Deutschland?","Länder",16,"Mehr als 12.","Eine Zweierpotenz."],
+["Wie groß ist Bayern, das größte Bundesland?","km²",70542,"Über 50.000 km².","Gut ein Fünftel der Fläche Deutschlands."],
+["Wie groß ist Deutschland?","km²",357588,"Zwischen 300.000 und 400.000 km².","Knapp unter 360.000 km²."],
+["Wie groß ist Bremen, das kleinste Bundesland (rund)?","km²",420,"Unter 1.000 km².","Durch 10 teilbar."],
+["Wie viele Einwohner hat Deutschland (rund)?","Mio.",83,"Über 75 Mio.","Eine ungerade Zahl."],
+["Wie lang ist der deutsche Abschnitt des Rheins?","km",865,"Zwischen 700 und 1.000 km.","Die Zahl endet auf 5."],
+["Wie weit erstreckt sich Deutschland von Nord nach Süd (Luftlinie, rund)?","km",876,"Zwischen 700 und 1.000 km.","Eine gerade Zahl."],
+["In welchem Jahr trat das Grundgesetz in Kraft?","",1949,"Nach dem Zweiten Weltkrieg.","Eine ungerade Zahl."],
+["An welchem Tag im Oktober 1990 wurde Deutschland wiedervereinigt?","Tag",3,"In der ersten Oktoberwoche.","Eine ungerade Zahl."],
+["Wie viele Sitze hat der Bundestag seit der Wahlrechtsreform (Wahl 2025)?","Sitze",630,"Über 600.","Durch 10 teilbar."],
+["Wie viele Bundeskanzler hatte die Bundesrepublik bis einschließlich Friedrich Merz?","Kanzler",10,"Weniger als 15.","Durch 5 teilbar."],
+["Seit welchem Jahr sind deutsche Postleitzahlen fünfstellig?","",1993,"In den 1990er-Jahren.","Drei Jahre nach der Wiedervereinigung."],
+["Wie viele der Ostfriesischen Inseln sind bewohnt?","Inseln",7,"Weniger als 10.","Eine ungerade Zahl."],
+["Wie hoch ist der Berliner Fernsehturm?","m",368,"Über 300 m.","Eine gerade Zahl."],
+["In welchem Jahr kam das Euro-Bargeld nach Deutschland?","",2002,"Im 21. Jahrhundert.","Eine gerade Zahl."]],
+"Geographie":[
+["Wie hoch ist die Zugspitze?","m",2962,"Zwischen 2.000 und 4.000 m.","Der Mont Blanc ist gut 1.800 m höher."],
+["Wie viele Staaten Afrikas sind Mitglied der Vereinten Nationen?","Staaten",54,"Mehr als 40, weniger als 60.","Eine gerade Zahl."],
+["Wie hoch ist der Mount Everest nach der Messung von 2020?","m",8849,"Unter 9.000 m.","Die Quersumme ist 29."],
+["Wie groß ist die Fläche des Bodensees?","km²",536,"Zwischen 400 und 700 km².","Die Zahl endet auf 6."],
+["Wie viele Nachbarstaaten hat Deutschland?","Staaten",9,"Mehr als 6.","Eine ungerade Zahl."],
+["Über wie viele Zeitzonen erstreckt sich Russland?","Zeitzonen",11,"Zwischen 8 und 14.","Eine ungerade Zahl."],
+["Wie weit ist es per Luftlinie von Berlin nach München?","km",504,"Zwischen 400 und 600 km.","Knapp über 500 km."]],
+"Bauwerke":[
+["Wie hoch ist der Burj Khalifa in Dubai?","m",828,"Über 700 m.","Die Zahl endet auf 8."],
+["Wie hoch ist der Eiffelturm heute einschließlich Antenne?","m",330,"Über 300 m.","Durch 10 teilbar."],
+["Wie hoch ist der Kölner Dom?","m",157,"Zwischen 120 und 180 m.","Die Zahl endet auf 7."],
+["Wie hoch ist die Freiheitsstatue ohne Sockel?","m",46,"Unter 60 m.","Mit Sockel ist sie gut doppelt so hoch."],
+["In welchem Jahr wurde das Brandenburger Tor fertiggestellt?","",1791,"Im 18. Jahrhundert.","Im Todesjahr Mozarts."],
+["Wie hoch war die Cheops-Pyramide ursprünglich?","m",146.6,"Über 120 m.","Knapp unter 150 m."],
+["In welchem Jahr wurde die Golden Gate Bridge eröffnet?","",1937,"In den 1930er-Jahren.","Eine ungerade Zahl."]],
+"Wissenschaft & Weltraum":[
+["Bei wie viel Grad Fahrenheit siedet Wasser auf Meereshöhe?","°F",212,"Über 150 °F.","Eine gerade Zahl."],
+["Wie viele chemische Elemente sind derzeit benannt?","Elemente",118,"Über 100.","Eine gerade Zahl."],
+["Bei wie viel Grad Celsius schmilzt reines Eisen?","°C",1538,"Zwischen 1.200 und 1.800 °C.","Eine gerade Zahl."],
+["Wie groß ist die mittlere Entfernung zwischen Erde und Mond?","km",384400,"Zwischen 300.000 und 450.000 km.","Die Zahl endet auf 00."],
+["Wie schnell ist das Licht im Vakuum?","km/s",299792,"Über 250.000 km/s.","Knapp unter 300.000 km/s."],
+["Wie viele Planeten hat unser Sonnensystem?","Planeten",8,"Weniger als 10.","Seit 2006 einer weniger als vorher."],
+["In welchem Jahr landeten erstmals Menschen auf dem Mond?","",1969,"In den 1960er-Jahren.","Im Jahr des Woodstock-Festivals."],
+["Wie weit ist die Erde im Mittel von der Sonne entfernt?","Mio. km",149.6,"Über 100 Mio. km.","Knapp unter 150 Mio. km."],
+["Wie viele Erdtage dauert ein Jahr auf dem Mars?","Tage",687,"Mehr als ein Erdjahr.","Weniger als zwei Erdjahre."],
+["In welchem Jahr flog Juri Gagarin als erster Mensch ins All?","",1961,"In den 1960er-Jahren.","Im Jahr des Mauerbaus."]],
+"Essen & Trinken":[
+["In welchem Jahr fand das erste Oktoberfest statt?","",1810,"Im 19. Jahrhundert.","Durch 10 teilbar."],
+["In welchem Jahr wurde das Bayerische Reinheitsgebot erlassen?","",1516,"Im 16. Jahrhundert.","Ein Jahr vor Luthers Thesen."],
+["In welchem Jahr kam Nutella unter diesem Namen auf den Markt?","",1964,"In den 1960er-Jahren.","Eine gerade Zahl."],
+["In welchem Jahr wurde Haribo gegründet?","",1920,"Zwischen 1900 und 1950.","Durch 10 teilbar."],
+["In welchem Jahr wurde Coca-Cola erfunden?","",1886,"Im 19. Jahrhundert.","Im selben Jahr wie Benz' Motorwagen-Patent."],
+["In welchem Jahr erfand Herta Heuwer in Berlin die Currywurst?","",1949,"Nach dem Zweiten Weltkrieg.","Im Gründungsjahr der Bundesrepublik."]],
+"Alltag & Spiel":[
+["Wie viele Augen zeigt ein normaler Würfel insgesamt auf allen Seiten?","Augen",21,"Zwischen 15 und 25.","Eine ungerade Zahl."],
+["Mit wie vielen Karten wird Skat gespielt?","Karten",32,"Zwischen 25 und 40.","Eine Zweierpotenz."],
+["Wie viele Felder hat die Laufbahn bei „Mensch ärgere Dich nicht“ (ohne Start- und Zielfelder)?","Felder",40,"Zwischen 30 und 50.","Durch 10 teilbar."],
+["In welchem Jahr erfand Ernő Rubik seinen Zauberwürfel?","",1974,"In den 1970er-Jahren.","Im selben Jahr kam der erste VW Golf."],
+["In welchem Jahr wurde Tetris erfunden?","",1984,"In den 1980er-Jahren.","Eine gerade Zahl."]]
+};
+const Q=[];for(const c in RAW)for(const [q,u,a,h1,h2] of RAW[c])Q.push({c,q,u,a,h:[h1,h2]});
+const CATS=Object.keys(RAW);
+const WEIGHT={"Fußball":0.6,"Sport":0.9};
+const $=id=>document.getElementById(id);
+const app=$("app"),meta=$("meta");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const fmt=n=>Number(n).toLocaleString("de-DE",{maximumFractionDigits:5});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const parse=t=>{const raw=String(t).trim().replace(/\s/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");const v=Number(raw);return raw!==""&&isFinite(v)?v:null};
+const now=()=>new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+const STEPS=["Einsatz & verdeckt schätzen","Wettrunde 1","Hinweis 1 + Wettrunde 2","Hinweis 2 + Wettrunde 3","Auflösung"];
+const PREFIX="schaetzpoker-v1-";
+const PS=new URLSearchParams(location.search).get("ps");
+const peerOpts=()=>PS?{host:PS.split(":")[0],port:+PS.split(":")[1],path:"/",secure:false}:{};
+const newCode=()=>Array.from({length:5},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join("");
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const joinLink=code=>location.origin+location.pathname+"#"+code;
+let wake=null;const keepAwake=async()=>{try{if(navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request("screen");wake.addEventListener("release",()=>wake=null)}}catch(e){}};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(mode)keepAwake();if(mode==="player")pConnect()}});
+
+let mode=null; // null | host | player | paper
+let H=null,P=null,peer=null,netState="aus",sure="";
+const conns=new Map(); // peerId -> {c, idx}
+
+/* ================= SPIELLEITER ================= */
+const seatBlank=n=>({n,est:null,at:"",fold:false,foldAt:"",man:""});
+const freshHost=()=>({code:newCode(),phase:"setup",cats:CATS.slice(),rounds:10,deck:[],round:0,stage:0,rid:1,closed:"",
+  names:["","","","","","","",""],seats:[seatBlank("Spielleiter")]});
+function hSave(){store("sp-host",H)}
+function hStartPeer(tries=0){
+  if(peer&&!peer.destroyed&&peer.id===PREFIX+H.code&&tries===0)return;
+  if(peer){try{peer.destroy()}catch(e){}}
+  netState="verbindet …";draw();
+  peer=new Peer(PREFIX+H.code,peerOpts());
+  peer.on("open",()=>{netState="online";draw();broadcast()});
+  peer.on("connection",c=>{
+    c.on("data",d=>hMsg(c,d));
+    c.on("close",()=>{conns.delete(c.peer);draw()});
+    c.on("error",()=>{conns.delete(c.peer);draw()});
+  });
+  peer.on("disconnected",()=>{netState="getrennt, verbinde neu …";draw();setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
+  peer.on("error",e=>{
+    if(e.type==="unavailable-id"){ // Code nach Neuladen noch belegt: kurz warten, dann neu versuchen
+      netState="Raum wird übernommen …";draw();
+      if(tries<12)setTimeout(()=>hStartPeer(tries+1),2500);else{H.code=newCode();hSave();hStartPeer()}
+    }else if(e.type==="network"||e.type==="server-error"||e.type==="socket-error"){netState="kein Server – offline weiterspielen möglich";draw()}
+  });
+}
+const seatOf=c=>{const x=conns.get(c.peer);return x?H.seats[x.idx]:null};
+function hMsg(c,d){
+  if(!d||typeof d!=="object")return;
+  if(d.t==="hello"){
+    const name=String(d.n||"").trim().slice(0,20);if(!name)return;
+    let idx=H.seats.findIndex((s,i)=>i>0&&s.n.toLowerCase()===name.toLowerCase());
+    if(idx===-1){
+      if(H.seats.length>=8){c.send({t:"full"});return}
+      H.seats.push(seatBlank(name));idx=H.seats.length-1;
+    }
+    for(const [k,v] of conns)if(v.idx===idx&&k!==c.peer){try{v.c.close()}catch(e){}conns.delete(k)}
+    conns.set(c.peer,{c,idx});hSave();draw();return;
+  }
+  const s=seatOf(c);if(!s)return;
+  if(d.t==="est"){
+    const v=Number(d.v);
+    if(H.phase==="play"&&H.stage===0&&d.rid===H.rid&&s.est===null&&isFinite(v)){s.est=v;s.at=now();hSave();draw()}
+    else sendTo(c.peer);
+  }else if(d.t==="fold"){
+    if(H.phase==="play"&&H.stage<4&&d.rid===H.rid&&!s.fold){s.fold=true;s.foldAt=now();hSave();draw()}
+  }
+}
+const online=i=>[...conns.values()].some(v=>v.idx===i);
+const opener=()=>{const n=H.seats.length;return n?H.seats[H.round%n].n:""};
+function ranking(){
+  const q=Q[H.deck[H.round]];
+  const rows=H.seats.map((s,i)=>({i,n:s.n,v:s.est!==null?s.est:parse(s.man),fold:s.fold,late:s.est===null&&parse(s.man)!==null})).filter(r=>r.v!==null)
+    .map(r=>({...r,d:Math.abs(r.v-q.a)})).sort((a,b)=>a.fold-b.fold||a.d-b.d);
+  const inn=rows.filter(r=>!r.fold),best=inn.length?inn[0].d:null;
+  return rows.map(r=>({...r,win:!r.fold&&r.d===best}));
+}
+function stateFor(idx){
+  const s=H.seats[idx]||null,play=H.phase==="play",q=play?Q[H.deck[H.round]]:null;
+  return {t:"state",phase:H.phase,round:H.round+1,total:H.deck.length,stage:H.stage,rid:H.rid,closed:H.closed,opener:play?opener():"",
+    seats:H.seats.map((x,i)=>({n:x.n,ok:x.est!==null,fold:x.fold,on:i===0||online(i)})),
+    q:q?{c:q.c,q:q.q,u:q.u,h:q.h.slice(0,Math.max(0,H.stage-1)),a:H.stage===4?q.a:null}:null,
+    you:s?{idx,n:s.n,est:s.est,at:s.at,fold:s.fold,foldAt:s.foldAt}:null,
+    res:play&&H.stage===4?ranking().map(r=>({n:r.n,v:r.v,d:r.d,fold:r.fold,win:r.win})):null};
+}
+function sendTo(pid){const x=conns.get(pid);if(x&&x.c.open)try{x.c.send(stateFor(x.idx))}catch(e){}}
+function broadcast(){for(const k of conns.keys())sendTo(k)}
+
+function hBuild(){
+  const names=H.names.map(n=>n.trim()).filter(Boolean);
+  if(!names.length){H.err="Trag mindestens deinen Namen auf Platz 1 ein.";return draw()}
+  if(new Set(names.map(n=>n.toLowerCase())).size!==names.length){H.err="Jeder Name nur einmal.";return draw()}
+  if(!H.cats.length){H.err="Mindestens eine Kategorie wählen.";return draw()}
+  const left={};for(const c of H.cats)left[c]=shuffle(Q.map((_,i)=>i).filter(i=>Q[i].c===c));
+  const total=Object.values(left).reduce((n,a)=>n+a.length,0);
+  H.rounds=Math.max(1,Math.min(H.rounds|0,total));H.deck=[];let last=null;
+  while(H.deck.length<H.rounds){
+    let cs=Object.keys(left).filter(c=>left[c].length);if(cs.length>1)cs=cs.filter(c=>c!==last);
+    const w=cs.map(c=>WEIGHT[c]??1),sum=w.reduce((x,y)=>x+y,0);let r=Math.random()*sum,k=0;while(r>w[k]&&k<cs.length-1){r-=w[k];k++}
+    last=cs[k];H.deck.push(left[last].pop());
+  }
+  // Sitzplätze übernehmen, live dazugekommene Spieler behalten
+  const extra=H.seats.slice(1).filter(s=>!names.some(n=>n.toLowerCase()===s.n.toLowerCase())).map(s=>s.n);
+  const old=new Map(H.seats.map((s,i)=>[s.n.toLowerCase(),i]));
+  const seats=[...names,...extra].slice(0,8).map(seatBlank);
+  const remap=new Map();seats.forEach((s,i)=>{const o=old.get(s.n.toLowerCase());if(o!==undefined)remap.set(o,i)});
+  for(const v of conns.values())v.idx=remap.has(v.idx)?remap.get(v.idx):v.idx;
+  H.seats=seats;H.round=0;H.stage=0;H.rid++;H.closed="";H.err="";H.phase="play";draw();
+}
+function hNextQ(){
+  if(H.round>=H.deck.length-1){H.phase="end";return draw()}
+  H.round++;H.stage=0;H.rid++;H.closed="";for(const s of H.seats)Object.assign(s,{est:null,at:"",fold:false,foldAt:"",man:""});draw();
+}
+
+function codeBox(){
+  const link=joinLink(H.code);
+  return `<div class="card codebox"><div><p class="muted small">Raumcode</p><div class="code">${esc(H.code)}</div>
+   <p class="small"><span class="dot ${netState==="online"?"on":""}"></span>Server: ${esc(netState)}</p></div>
+   <div><p class="muted small">Link für die anderen</p><p class="lnk">${esc(link)}</p>
+   <div class="row">${navigator.share?`<button class="coral" id="share">Link teilen</button>`:""}<button class="gold" id="copy">Link kopieren</button></div></div></div>`;
+}
+function seatList(showNums){
+  const st=H.stage;
+  return `<div class="card"><h3>Mitspieler</h3><div class="seats">${H.seats.map((s,i)=>{
+    const stat=s.fold?`<span class="tag raus">raus ${esc(s.foldAt)}</span>`:s.est!==null?`<span class="tag ok">✓ ${esc(s.at)}</span>`:H.phase==="play"&&st>0?`<span class="tag raus">keine Schätzung</span>`:`<span class="tag">wartet</span>`;
+    return `<div class="seat"><span><span class="dot ${i===0||online(i)?"on":""}"></span><b>${esc(s.n)}</b>${i===0?" (du)":""}${H.phase==="play"&&i===H.round%H.seats.length?' <span class="small">eröffnet</span>':""}</span>${stat}</div>`}).join("")}</div>
+   ${H.phase==="play"&&st===0?`<p class="small muted">${H.seats.filter(s=>s.est!==null).length} von ${H.seats.length} haben abgegeben.</p>`:""}</div>`;
+}
+function hSetupHTML(){
+  return `<div class="wrap">${codeBox()}<div class="setup">
+   <div class="card"><h3>Sitzreihenfolge</h3><p class="muted small">Im Uhrzeigersinn, du auf Platz 1. Mitspieler melden sich mit genau diesem Namen an; neue Namen werden hinten angehängt.</p>
+    <div class="cmp">${H.names.map((n,i)=>`<input id="sn${i}" class="sn" data-i="${i}" maxlength="20" placeholder="${i?"Platz "+(i+1):"Dein Name"}" value="${esc(n)}" aria-label="Platz ${i+1}">`).join("")}</div>
+    <h3 style="margin-top:22px">Kategorien</h3><p class="muted small">Sportfragen kommen zu 40 % aus Fußball und zu 60 % aus anderen Sportarten.</p>
+    <div class="cats">${CATS.map(c=>`<label><input type="checkbox" class="ct" value="${esc(c)}" ${H.cats.includes(c)?"checked":""}>${esc(c)} <span class="muted small">${Q.filter(x=>x.c===c).length}</span></label>`).join("")}</div>
+    <div class="row"><label style="max-width:180px">Anzahl Fragen<input id="rounds" type="number" min="1" max="${Q.length}" value="${H.rounds}"></label></div>
+    <div class="err">${esc(H.err||"")}</div>
+    <div class="row"><button class="coral big" id="go">Spiel starten</button><button class="ghost dark" id="home">Zurück</button></div></div>
+   ${H.seats.length>1?seatList():`<div class="card"><h3>Angemeldet</h3><p class="muted">Noch niemand. Schick den Link oder den Code.</p></div>`}
+  </div></div>`;
+}
+function hPlayHTML(){
+  const q=Q[H.deck[H.round]],st=H.stage,me=H.seats[0],last=H.round>=H.deck.length-1;
+  const miss=H.seats.filter(s=>s.est===null&&!s.fold).length;
+  const btn=st===0?(me.est===null?`<button class="gold big" disabled>Erst deine Schätzung sperren</button>`:
+      `<button class="gold big" id="adv">${miss&&sure==="adv"?`${miss} fehlen – trotzdem starten?`:"Schätzungen schließen → Wettrunde 1"}</button>`):
+    st===1?`<button class="gold big" id="adv">Hinweis 1 aufdecken</button>`:
+    st===2?`<button class="gold big" id="adv">Hinweis 2 aufdecken</button>`:
+    st===3?`<button class="coral big" id="adv">Auflösen</button>`:
+    `<button class="coral big" id="next">${last?"Spiel beenden":"Nächste Frage"}</button>`;
+  return `<div class="wrap">
+   <ol class="steps">${STEPS.map((s,i)=>`<li class="${i===st?"now":i<st?"done":""}">${s}</li>`).join("")}</ol>
+   ${qCard(q.c,q.q,q.u,q.h.slice(0,Math.max(0,st-1)),st===4?q.a:null)}
+   <div class="row">${btn}${st>1&&st<4?`<button class="ghost" id="back">Hinweis wieder verdecken</button>`:""}</div>
+   <div class="setup">${hMeHTML()}${seatList()}</div>
+   ${st===4?resHTML(ranking(),true):""}
+   <p class="small" style="margin-top:20px">Raum ${esc(H.code)} · <span class="dot ${netState==="online"?"on":""}"></span>${esc(netState)} · <button class="ghost" id="showlink" style="min-height:36px;padding:4px 12px">Link anzeigen</button></p>
+   ${sure==="link"?codeBox():""}
+  </div>`;
+}
+function hMeHTML(){
+  const m=H.seats[0],st=H.stage;
+  if(m.est===null&&st===0)return `<form id="mf" class="card"><h3>Deine Schätzung</h3>
+   <div class="row" style="margin-top:8px"><input id="min" inputmode="decimal" autocomplete="off" placeholder="Zahl" aria-label="Deine Schätzung" style="max-width:220px"><button class="coral" type="submit">Verdeckt sperren</button></div><div class="err" id="merr"></div></form>`;
+  if(m.est===null)return `<div class="card"><h3>Deine Schätzung</h3><p>Keine abgegeben – du bist bei dieser Frage raus.</p></div>`;
+  const show=st===4||sure==="mshow";
+  return `<div class="card"><h3>Deine Schätzung</h3><p class="muted small">gesperrt ${esc(m.at)}</p>
+   <div class="ans" style="font-size:clamp(34px,5vw,56px);margin-top:6px">${show?fmt(m.est):"● ● ● ●"}</div>
+   ${m.fold?`<p><b style="color:var(--coral)">Ausgestiegen ${esc(m.foldAt)}</b></p>`:""}
+   ${st<4?`<div class="row"><button class="ghost dark" id="mshow">${show?"Verdecken":"Kurz ansehen"}</button>${st>0&&!m.fold?`<button class="coral" id="mfold">${sure==="mfold"?"Wirklich? Nochmal tippen":"Ich steige aus"}</button>`:""}</div>`:""}</div>`;
+}
+function resHTML(rows,host){
+  const missing=host?H.seats.map((s,i)=>({s,i})).filter(({s})=>s.est===null&&!s.fold):[];
+  return `<div class="card" style="margin-top:20px"><h3>${rows.some(r=>r.win)?esc(rows.filter(r=>r.win).map(r=>r.n).join(" & "))+(rows.filter(r=>r.win).length>1?" teilen den Pot":" gewinnt den Pot"):"Keine gültige Schätzung"}</h3>
+   <div class="res">${rows.map(r=>`<div class="rr ${r.win?"win":""}" style="${r.fold?"opacity:.5":""}"><span><b>${esc(r.n)}</b> · ${fmt(r.v)}${r.fold?" · ausgestiegen":""}${r.late?" · nachgetragen":""}</span><span>${r.d===0?"exakt":"daneben um "+fmt(+r.d.toPrecision(10))}</span></div>`).join("")}</div>
+   ${missing.length?`<p class="muted small" style="margin-top:14px">Ohne Handy mitgespielt? Schätzung hier nachtragen:</p><div class="cmp">${missing.map(({s,i})=>`<label>${esc(s.n)}<input class="man" data-i="${i}" id="man${i}" inputmode="decimal" value="${esc(s.man)}" placeholder="Schätzung"></label>`).join("")}</div>`:""}
+  </div>`;
+}
+function hEndHTML(){
+  return `<div class="wrap"><div class="card" style="text-align:center;margin-top:20px"><span class="cat">Ende</span>
+   <h2 class="q">Alle ${H.deck.length} Fragen gespielt</h2><p class="muted">Zählt eure Chips.</p>
+   <div class="row" style="justify-content:center"><button class="coral big" id="go">Neue Fragen, gleiche Runde</button><button class="gold" id="setup">Einstellungen</button></div></div></div>`;
+}
+function qCard(c,q,u,hs,a){
+  return `<div class="card" style="margin-top:14px"><span class="cat">${esc(c)}</span>
+   <h2 class="q">${esc(q)}</h2><div class="unit">Antwort in ${esc(u||"Jahr")}</div>
+   <div class="hints">${[0,1].map(k=>{const on=k<hs.length;return `<div class="hint ${on?"on":""}"><b>Hinweis ${k+1}</b><p>${on?esc(hs[k]):"noch verdeckt"}</p></div>`}).join("")}</div>
+   ${a!==null&&a!==undefined?`<div class="ans">${fmt(a)} ${esc(u)}</div>`:""}</div>`;
+}
+
+/* ================= MITSPIELER ================= */
+let pConn=null,pTimer=null;
+function pConnect(){
+  if(!P||!P.code||!P.name)return;
+  if(pConn&&pConn.open)return;
+  clearTimeout(pTimer);
+  const go=()=>{
+    P.net="verbindet …";draw();
+    pConn=peer.connect(PREFIX+P.code,{reliable:true});
+    pConn.on("open",()=>{P.net="verbunden";pConn.send({t:"hello",n:P.name});if(P.pending&&P.st&&P.pending.rid===P.st.rid)pConn.send(P.pending);draw()});
+    pConn.on("data",d=>{if(d&&d.t==="state"){P.st=d;if(P.pending&&d.you&&d.you.est!==null)P.pending=null;store("sp-player",{code:P.code,name:P.name});draw()}else if(d&&d.t==="full"){P.net="Raum voll (8 Spieler)";draw()}});
+    pConn.on("close",()=>{P.net="getrennt, verbinde neu …";draw();pTimer=setTimeout(pConnect,2500)});
+    pConn.on("error",()=>{});
+  };
+  if(peer&&!peer.destroyed&&peer.open)return go();
+  if(peer)try{peer.destroy()}catch(e){}
+  peer=new Peer(peerOpts());
+  peer.on("open",go);
+  peer.on("error",e=>{
+    if(e.type==="peer-unavailable"){P.net="Raum nicht gefunden – Code prüfen oder Spielleiter fragen";draw();pTimer=setTimeout(pConnect,4000)}
+    else{P.net="keine Verbindung – versuche erneut …";draw();pTimer=setTimeout(pConnect,4000)}
+  });
+  peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
+}
+function pJoinHTML(){
+  const saved=load("sp-player")||{};
+  return `<div class="phone"><form id="jf" class="seal"><h2 style="font-size:28px">Mitspielen</h2>
+   <p class="muted small">Code und Namen vom Spielleiter.</p>
+   <label>Raumcode<input id="jcode" autocomplete="off" autocapitalize="characters" maxlength="5" value="${esc(P?.code||saved.code||"")}" style="text-transform:uppercase"></label>
+   <label style="margin-top:10px;display:block">Dein Name<input id="jname" autocomplete="off" maxlength="20" value="${esc(P?.name||saved.name||"")}"></label>
+   <div class="err" id="jerr"></div><button class="coral" type="submit">Beitreten</button></form>
+   <button class="ghost" id="home">Zurück</button></div>`;
+}
+function pGameHTML(){
+  const s=P.st,y=s&&s.you;
+  const head=`<div class="rnd"><span><span class="dot ${P.net==="verbunden"?"on":""}"></span>${esc(P.name)} · ${esc(P.code)}</span><span class="small">${esc(P.net)}</span></div>`;
+  if(!s)return `<div class="phone">${head}<div class="seal"><p>Warte auf den Spielleiter …</p></div><button class="ghost" id="leave">Raum verlassen</button></div>`;
+  if(s.phase!=="play")return `<div class="phone">${head}<div class="seal"><h2 style="font-size:26px">${s.phase==="end"?"Spiel vorbei":"Gleich geht’s los"}</h2><p class="muted">${s.phase==="end"?"Zählt eure Chips.":"Der Spielleiter richtet das Spiel ein."}</p></div>${pSeats(s)}<button class="ghost" id="leave">Raum verlassen</button></div>`;
+  let box;
+  if(s.stage===0&&(!y||y.est===null)){
+    box=P.pending&&P.pending.rid===s.rid?`<div class="seal"><p>Wird gesendet …</p><div class="lock">● ● ● ●</div></div>`:
+    `<form id="pf" class="seal"><h2 style="font-size:24px">Deine Schätzung</h2><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Zahl" aria-label="Schätzung"><div class="err" id="perr"></div><button class="coral" type="submit">Verdeckt abgeben</button><p class="muted small">Danach nicht mehr änderbar.</p></form>`;
+  }else if(!y||y.est===null){
+    box=`<div class="seal"><h2 style="font-size:24px">Zu spät</h2><p class="muted">Die Schätzungen sind geschlossen. Bei dieser Frage bist du raus.</p></div>`;
+  }else{
+    const show=s.stage===4||sure==="pshow";
+    box=`<div class="seal" ${y.fold?'style="outline:4px solid var(--coral)"':""}><p class="muted">${y.fold?`Ausgestiegen ${esc(y.foldAt)}`:`Abgegeben ${esc(y.at)}`}</p>
+     ${show?`<div class="num">${fmt(y.est)}</div>`:`<div class="lock">● ● ● ●</div>`}
+     ${s.stage<4?`<button class="ghost dark" id="pshow">${show?"Verdecken":"Kurz ansehen"}</button>`:""}
+     ${s.stage<4&&!y.fold?`<button class="coral" id="pfold" style="margin-top:10px">${sure==="pfold"?"Wirklich? Nochmal tippen":"Aussteigen"}</button>`:""}</div>`;
+  }
+  return `<div class="phone">${head}
+   <ol class="steps">${STEPS.map((t,i)=>`<li class="${i===s.stage?"now":i<s.stage?"done":""}">${t}</li>`).join("")}</ol>
+   <p class="small">Frage ${s.round} von ${s.total}${s.opener&&s.stage>0&&s.stage<4?` · Wettrunde eröffnet: <b>${esc(s.opener)}</b>`:""}</p>
+   ${qCard(s.q.c,s.q.q,s.q.u,s.q.h,s.q.a)}
+   ${box}
+   ${s.res?`<div style="color:var(--ink)">${resHTMLp(s.res)}</div>`:""}
+   ${pSeats(s)}
+   <button class="ghost" id="leave">Raum verlassen</button></div>`;
+}
+function resHTMLp(rows){
+  const w=rows.filter(r=>r.win);
+  return `<div class="card"><h3>${w.length?esc(w.map(r=>r.n).join(" & "))+(w.length>1?" teilen den Pot":" gewinnt den Pot"):"Keine gültige Schätzung"}</h3>
+  <div class="res">${rows.map(r=>`<div class="rr ${r.win?"win":""}" style="${r.fold?"opacity:.5":""}"><span><b>${esc(r.n)}</b> · ${fmt(r.v)}${r.fold?" · raus":""}</span><span>${r.d===0?"exakt":"± "+fmt(+r.d.toPrecision(10))}</span></div>`).join("")}</div></div>`;
+}
+function pSeats(s){
+  return `<div class="card"><h3>Am Tisch</h3><div class="seats">${s.seats.map(x=>`<div class="seat"><span><span class="dot ${x.on?"on":""}"></span>${esc(x.n)}</span>${x.fold?'<span class="tag raus">raus</span>':x.ok?'<span class="tag ok">✓</span>':s.phase==="play"&&s.stage>0?'<span class="tag raus">zu spät</span>':'<span class="tag">…</span>'}</div>`).join("")}</div></div>`;
+}
+
+/* ================= OFFLINE-ZETTEL ================= */
+let Z=load("sp-paper")||{r:1,est:null,at:"",show:false,fold:false,foldAt:""};
+function paperHTML(){
+  const p=Z;
+  if(p.est===null)return `<div class="phone"><div class="rnd"><span>Ohne Verbindung · Frage</span><b>${p.r}</b></div>
+   <form id="zf" class="seal"><h2 style="font-size:24px">Deine Schätzung</h2><input id="zin" inputmode="decimal" autocomplete="off" placeholder="Zahl" aria-label="Schätzung"><div class="err" id="zerr"></div><button class="coral" type="submit">Verdeckt sperren</button></form>
+   <button class="ghost" id="home">Zurück</button></div>`;
+  return `<div class="phone"><div class="rnd"><span>Ohne Verbindung · Frage</span><b>${p.r}</b></div>
+   <div class="seal"><p class="muted">gesperrt ${esc(p.at)}</p>${p.show?`<div class="num">${fmt(p.est)}</div>`:`<div class="lock">● ● ● ●</div>`}
+   <button class="${p.show?"ghost dark":"gold"}" id="zshow">${p.show?"Verdecken":"Aufdecken"}</button>
+   ${p.fold?`<p><b style="color:var(--coral)">Ausgestiegen ${esc(p.foldAt)}</b></p>`:`<button class="coral" id="zfold" style="margin-top:10px">${sure==="zfold"?"Wirklich? Nochmal tippen":"Aussteigen"}</button>`}</div>
+   <button class="coral" id="znext">Nächste Frage</button><button class="ghost" id="home">Zurück</button></div>`;
+}
+
+/* ================= START ================= */
+function homeHTML(){
+  return `<div class="wrap"><div class="hero">
+  <svg viewBox="0 0 220 180" role="img" aria-label="Chipstapel mit Fragezeichen">
+    <ellipse cx="110" cy="166" rx="92" ry="12" fill="#0008"/>
+    ${[0,1,2,3,4,5].map(k=>`<g transform="translate(0 ${-k*16})"><ellipse cx="80" cy="150" rx="52" ry="16" fill="#c98d00"/><rect x="28" y="140" width="104" height="10" fill="#c98d00"/><ellipse cx="80" cy="140" rx="52" ry="16" fill="#ffc83d"/><ellipse cx="80" cy="140" rx="34" ry="10" fill="none" stroke="#fff" stroke-dasharray="6 6" stroke-width="3"/></g>`).join("")}
+    ${[0,1,2].map(k=>`<g transform="translate(0 ${-k*16})"><ellipse cx="160" cy="156" rx="44" ry="14" fill="#b8322a"/><rect x="116" y="148" width="88" height="8" fill="#b8322a"/><ellipse cx="160" cy="148" rx="44" ry="14" fill="#ff5a4e"/><ellipse cx="160" cy="148" rx="28" ry="8" fill="none" stroke="#fff" stroke-dasharray="5 5" stroke-width="3"/></g>`).join("")}
+    <text x="160" y="96" font-family="Archivo Black,sans-serif" font-size="72" fill="#fff" text-anchor="middle">?</text>
+  </svg>
+  <div><h2>Schätzen, setzen, bluffen.</h2>
+  <p>Der Spielleiter liest vor und deckt Hinweise auf, gesetzt wird mit euren Pokerchips. Jeder schätzt auf dem eigenen Handy, die Zahlen landen verdeckt beim Spielleiter. Bis 8 Spieler.</p></div></div>
+  <div class="modes">
+   <button class="mode" id="mhost"><h3>Spiel leiten</h3><span>Raum eröffnen, Fragen vorlesen, selbst mitschätzen.</span></button>
+   <button class="mode" id="mjoin"><h3>Mitspielen</h3><span>Mit Raumcode beitreten und verdeckt schätzen.</span></button>
+  </div>
+  <p class="small" style="margin-top:18px">Kein Netz? <button class="ghost" id="mpaper" style="min-height:36px;padding:4px 12px">Ohne Verbindung schätzen</button> – Zahl sperren und bei der Auflösung hochhalten.</p></div>`;
+}
+
+function draw(){
+  meta.innerHTML=mode==="host"&&H.phase==="play"?`<span class="pill">Frage ${H.round+1}/${H.deck.length}</span><button class="ghost" id="setup">Einstellungen</button>`:
+    mode==="host"?`<span class="pill">Raum ${esc(H.code)}</span>`:mode==="player"&&P?.code?`<span class="pill">Raum ${esc(P.code)}</span>`:`<span class="pill">${Q.length} Fragen</span>`;
+  const f=document.activeElement&&document.activeElement.id,val=f&&$(f)&&$(f).value,pos=f&&$(f)&&$(f).selectionStart;
+  app.innerHTML=!mode?homeHTML():mode==="paper"?paperHTML():mode==="player"?(P&&P.joined?pGameHTML():pJoinHTML()):
+    H.phase==="setup"?hSetupHTML():H.phase==="play"?hPlayHTML():hEndHTML();
+  if(f&&$(f)&&$(f).tagName==="INPUT"){const e=$(f);if(e.type!=="checkbox"){e.value=val;e.focus();try{e.setSelectionRange(pos,pos)}catch(x){}}}
+  if(mode==="host"){hSave();broadcast()}
+  if(mode==="paper")store("sp-paper",Z);
+}
+
+/* ================= EREIGNISSE ================= */
+document.addEventListener("input",e=>{
+  const t=e.target;if(mode!=="host")return;
+  if(t.id==="rounds")H.rounds=+t.value||10;
+  else if(t.classList.contains("ct"))H.cats=[...document.querySelectorAll(".ct:checked")].map(x=>x.value);
+  else if(t.classList.contains("sn")){H.names[+t.dataset.i]=t.value;if(t.dataset.i==="0")H.seats[0].n=t.value.trim()||"Spielleiter"}
+  else if(t.classList.contains("man")){H.seats[+t.dataset.i].man=t.value;const keep=t.id;draw();const e2=$(keep);if(e2){e2.focus();const l=e2.value.length;e2.setSelectionRange(l,l)}return}
+  hSave();
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();const id=e.target.id;
+  if(id==="mf"){const v=parse($("min").value);if(v===null){$("merr").textContent="Bitte eine Zahl eingeben.";return}Object.assign(H.seats[0],{est:v,at:now()});draw()}
+  else if(id==="pf"){const v=parse($("pin").value);if(v===null){$("perr").textContent="Bitte eine Zahl eingeben.";return}
+    P.pending={t:"est",rid:P.st.rid,v};if(pConn&&pConn.open)pConn.send(P.pending);draw()}
+  else if(id==="jf"){const c=$("jcode").value.trim().toUpperCase(),n=$("jname").value.trim();
+    if(!/^[A-Z0-9]{5}$/.test(c)){$("jerr").textContent="Der Code hat 5 Zeichen.";return}
+    if(!n){$("jerr").textContent="Bitte deinen Namen eintragen.";return}
+    P={code:c,name:n.slice(0,20),joined:true,net:"verbindet …",st:null,pending:null};store("sp-player",{code:c,name:P.name});history.replaceState(null,"","#"+c);keepAwake();pConnect();draw()}
+  else if(id==="zf"){const v=parse($("zin").value);if(v===null){$("zerr").textContent="Bitte eine Zahl eingeben.";return}Object.assign(Z,{est:v,at:now(),show:false});draw()}
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const id=b.id;
+  const two=k=>{if(sure===k){sure="";return true}sure=k;draw();return false};
+  if(id!=="adv"&&id!=="mfold"&&id!=="pfold"&&id!=="zfold"&&sure!=="mshow"&&sure!=="pshow"&&sure!=="link")sure="";
+  if(id==="mhost"){mode="host";H=load("sp-host")||freshHost();if(!H.names||!H.seats.length)H=freshHost();history.replaceState(null,"","#leiten");keepAwake();hStartPeer();draw()}
+  else if(id==="mjoin"){mode="player";P=null;draw()}
+  else if(id==="mpaper"){mode="paper";draw()}
+  else if(id==="home"){mode=null;history.replaceState(null,"",location.pathname+location.search);draw()}
+  else if(id==="go")hBuild();
+  else if(id==="setup"){H.phase="setup";draw()}
+  else if(id==="adv"){const miss=H.stage===0&&H.seats.filter(s=>s.est===null&&!s.fold).length;if(miss&&!two("adv"))return;
+    sure="";if(H.stage===0)H.closed=now();H.stage=Math.min(4,H.stage+1);draw()}
+  else if(id==="back"){H.stage=Math.max(1,H.stage-1);draw()}
+  else if(id==="next")hNextQ();
+  else if(id==="mshow"){sure=sure==="mshow"?"":"mshow";draw()}
+  else if(id==="mfold"){if(two("mfold")){Object.assign(H.seats[0],{fold:true,foldAt:now()});draw()}}
+  else if(id==="copy"){try{await navigator.clipboard.writeText(joinLink(H.code));b.textContent="Kopiert"}catch(x){b.textContent="Bitte Link markieren"}}
+  else if(id==="share"){try{await navigator.share({title:"Schätzpoker",text:"Komm in meinen Schätzpoker-Raum "+H.code,url:joinLink(H.code)})}catch(x){}}
+  else if(id==="showlink"){sure=sure==="link"?"":"link";draw()}
+  else if(id==="pshow"){sure=sure==="pshow"?"":"pshow";draw()}
+  else if(id==="pfold"){if(two("pfold")&&pConn&&pConn.open){pConn.send({t:"fold",rid:P.st.rid})}}
+  else if(id==="leave"){try{pConn&&pConn.close()}catch(x){}clearTimeout(pTimer);P=null;mode=null;history.replaceState(null,"",location.pathname+location.search);draw()}
+  else if(id==="zshow"){Z.show=!Z.show;draw()}
+  else if(id==="zfold"){if(two("zfold")){Z.fold=true;Z.foldAt=now();draw()}}
+  else if(id==="znext"){Z={r:Z.r+1,est:null,at:"",show:false,fold:false,foldAt:""};draw()}
+});
+
+/* ================= START ================= */
+if(typeof Peer==="undefined"){app.innerHTML=`<div class="wrap"><div class="card"><h3>PeerJS konnte nicht geladen werden</h3><p>Prüfe die Internetverbindung und lade die Seite neu. Ohne Verbindung geht nur der Zettel-Modus.</p><button class="coral" id="mpaper">Ohne Verbindung schätzen</button></div></div>`}
+else{
+  const h=location.hash.slice(1).toUpperCase();
+  if(h==="LEITEN"&&load("sp-host")){mode="host";H=load("sp-host");hStartPeer()}else
+  if(/^[A-Z0-9]{5}$/.test(h)){mode="player";const s=load("sp-player");if(s&&s.code===h&&s.name){P={code:h,name:s.name,joined:true,net:"verbindet …",st:null,pending:null};pConnect()}else P={code:h}}
+  draw();
+}
+}
+</script>
+</body>
+</html>
