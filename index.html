@@ -174,6 +174,18 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
 .ts.okd .tt{color:var(--coral);font-weight:800}
 .allbar{background:var(--gold)}
 @media(prefers-reduced-motion:no-preference){.eprog.all{animation:pop .4s ease-out}.allbar{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{0%,100%{box-shadow:0 10px 30px #000c,0 0 0 0 #ff8a1f00}50%{box-shadow:0 10px 30px #000c,0 0 0 8px #ff8a1f55}}}
+.prec{margin-top:14px}
+.pre3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pre{min-height:52px}
+.pre.sel{background:var(--coral);color:#140800;border-color:var(--coral)}
+.hist{margin-top:18px}
+.hr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.hr:first-of-type{border-top:0}
+.hr.now{background:#2a1503;border-radius:12px;padding:10px 12px;border:1px solid var(--coral);margin-bottom:6px}
+.hq{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ha{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px}
+.ha b{color:var(--coral);white-space:nowrap}
+.he{grid-column:1/-1;color:var(--ink)}
 .tframe{position:fixed;inset:0;z-index:40;pointer-events:none;border:5px solid var(--coral);box-shadow:inset 0 0 28px #ff6a0088}
 .tbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:41;display:flex;justify-content:space-between;align-items:center;gap:12px;
  text-align:left;padding:12px 18px;border-radius:16px;background:var(--coral);color:#140800;border:0;box-shadow:0 10px 30px #000c;font-size:17px;max-width:640px;margin:0 auto}
@@ -200,7 +212,7 @@ const RAW={
 ["Wie oft hat Brasilien die Fußball-WM der Männer gewonnen?","Titel",5,"Kein Land hat öfter gewonnen.","Den letzten Titel holte Brasilien 2002 in Japan und Südkorea."],
 ["Wie viele WM-Sterne trägt die deutsche Männer-Nationalmannschaft auf dem Trikot?","Sterne",4,"Der erste kam 1954 in Bern.","Der letzte kam 2014 in Rio dazu."],
 ["Wie viele Zentimeter misst ein Fußballtor von Innenpfosten zu Innenpfosten?","cm",732,"Breiter als ein Kleinwagen lang ist.","Das Maß stammt aus England: genau 8 Yards."],
-["In welchem Jahr rollte der Ball zum ersten Mal in der Bundesliga?","",1963,"Gut zehn Jahre nach dem „Wunder von Bern“.","Im selben Jahr wurde der Porsche 911 vorgestellt."],
+["In welchem Jahr rollte der Ball zum ersten Mal in der Bundesliga?","",1963,"Im selben Jahr sagte John F. Kennedy in Berlin: „Ich bin ein Berliner.“","Im selben Jahr wurde der Porsche 911 vorgestellt."],
 ["Wie viele Millionen Euro zahlte Paris Saint-Germain 2017 an den FC Barcelona für Neymar?","Mio. €",222,"Bis heute die höchste Ablöse der Fußballgeschichte.","Mehr als doppelt so viel wie der bisherige Rekord (Pogba, 105 Mio. €)."],
 ["Wie viele WM-Tore hat Rekordtorschütze Miroslav Klose geschossen?","Tore",16,"Er spielte vier Weltmeisterschaften.","Einer mehr als der Brasilianer Ronaldo."],
 ["Wie viele Bundesliga-Tore erzielte Gerd Müller in seiner Karriere?","Tore",365,"Bis heute Rekord – Lewandowski kam auf gut 300.","Ungefähr so viele wie Tage im Jahr."],
@@ -208,37 +220,40 @@ const RAW={
 ["Wie viele Meter lang ist das Spielfeld bei einem WM-Spiel?","m",105,"Länger als 100 m.","Die Breite beträgt 68 m."],
 ["Wie viele Tore fielen insgesamt beim WM-Halbfinale Brasilien gegen Deutschland 2014?","Tore",8,"Zur Halbzeit stand es 0:5.","Brasilien traf in der 90. Minute."],
 ["Wie viele Nationalmannschaften spielen bei der WM 2026 mit?","Teams",48,"So viele wie noch nie.","Die Hälfte mehr als bei der WM 2022."],
-["In welchem Jahr wurde der Deutsche Fußball-Bund gegründet?","",1900,"Deutschland hatte noch einen Kaiser.","Gegründet in Leipzig, genau an einem Jahrhundertwechsel."],
-["Wie viele Bundesligaspiele bestritt Rekordspieler Charly Körbel?","Spiele",602,"Er spielte nur für einen Verein: Eintracht Frankfurt.","Seine Bundesliga-Karriere lief von 1972 bis 1991."]],
+["In welchem Jahr wurde der Deutsche Fußball-Bund gegründet?","",1900,"Im selben Jahr trat das Bürgerliche Gesetzbuch (BGB) in Kraft.","Gegründet in Leipzig, genau an einem Jahrhundertwechsel."],
+["Wie viele Bundesligaspiele bestritt Rekordspieler Charly Körbel?","Spiele",602,"Er spielte nur für einen Verein: Eintracht Frankfurt.","Seine Bundesliga-Karriere lief von 1972 bis 1991."]
+],
 "Sport":[
 ["Wie viele Meter läuft man bei einem Marathon?","m",42195,"Mehr als 40 Kilometer.","Die krumme Zahl stammt aus London 1908 – damit das Ziel vor der Königsloge lag."],
 ["In wie vielen Zentimetern Höhe hängt ein Basketballkorb?","cm",305,"Die Höhe kommt aus den USA: genau 10 Fuß.","Etwas mehr als 3 Meter."],
 ["In wie vielen Sekunden lief Usain Bolt 2009 in Berlin die 100 Meter?","Sekunden",9.58,"Unter 10 Sekunden – bis heute Weltrekord.","Sein Schnitt: rund 37,6 km/h."],
-["In welchem Jahr fanden in Athen die ersten Olympischen Spiele der Neuzeit statt?","",1896,"Im 19. Jahrhundert.","Zehn Jahre nach Benz' Motorwagen-Patent."],
+["In welchem Jahr fanden in Athen die ersten Olympischen Spiele der Neuzeit statt?","",1896,"Im selben Jahr starb Alfred Nobel, der Stifter des Nobelpreises.","Zehn Jahre nach Benz' Motorwagen-Patent."],
 ["Wie viele Zentimeter hoch ist ein Tennisnetz in der Mitte?","cm",91.4,"An den Pfosten ist es höher: 107 cm.","Genau 3 Fuß."],
 ["Wie viele Zentimeter Durchmesser hat ein Golfloch?","cm",10.8,"Ein Golfball misst rund 4,3 cm.","Genau 4,25 Zoll."],
 ["Wie viele Meter weit sprang Mike Powell 1991 – bis heute Weltrekord im Weitsprung?","m",8.95,"Er übertraf den legendären Rekord von Bob Beamon (8,90 m).","Knapp unter 9 Meter."],
 ["Wie viele Meter hoch liegt der Hochsprung-Weltrekord der Männer?","m",2.45,"Aufgestellt 1993 von Javier Sotomayor.","Genau 60 cm unter einem Basketballkorb."],
 ["Wie viele olympische Goldmedaillen hat Michael Phelps gewonnen?","Medaillen",23,"Allein 2008 in Peking holte er acht.","Insgesamt hat er 28 olympische Medaillen."],
-["In welchem Jahr fand die erste Tour de France statt?","",1903,"Anfang des 20. Jahrhunderts.","Im selben Jahr hoben die Gebrüder Wright zum ersten Motorflug ab."],
+["In welchem Jahr fand die erste Tour de France statt?","",1903,"Im selben Jahr gelang den Gebrüdern Wright der erste Motorflug.","Im selben Jahr hoben die Gebrüder Wright zum ersten Motorflug ab."],
 ["In wie vielen Zentimetern Höhe hängt die Mitte einer Dartscheibe?","cm",173,"Etwa auf Augenhöhe eines Erwachsenen.","Genau 5 Fuß 8 Zoll."],
 ["Wie viele Grand-Slam-Titel im Einzel hat Steffi Graf gewonnen?","Titel",22,"1988 gewann sie alle vier Grand Slams plus Olympia-Gold.","Serena Williams hat einen mehr."],
 ["Wie viele Zentimeter breit ist ein Handballtor?","cm",300,"Es ist 2 Meter hoch.","Etwas weniger als halb so breit wie ein Fußballtor."],
 ["Wie viele Zentimeter hoch hängt das Volleyballnetz bei den Männern?","cm",243,"Bei den Frauen sind es 224 cm.","Knapp unter 2,50 m."],
 ["Wie viele Zentimeter Durchmesser hat ein Eishockey-Puck?","cm",7.62,"Er ist 2,54 cm dick – genau ein Zoll.","Der Durchmesser ist dreimal so groß wie die Dicke."],
-["Wie viele Zentimeter steht ein Dartspieler beim Wurf von der Scheibe entfernt?","cm",237,"Mehr als 2 Meter.","Gemessen waagerecht von der Scheibe bis zur Abwurflinie, dem „Oche“."]],
+["Wie viele Zentimeter steht ein Dartspieler beim Wurf von der Scheibe entfernt?","cm",237,"Mehr als 2 Meter.","Gemessen waagerecht von der Scheibe bis zur Abwurflinie, dem „Oche“."]
+],
 "Historie":[
-["In welchem Jahr besiegelte der englische König Johann Ohneland die Magna Carta?","",1215,"Im Hochmittelalter.","Im 13. Jahrhundert."],
-["In welchem Jahr wurde in Münster und Osnabrück der Westfälische Frieden geschlossen?","",1648,"Im 17. Jahrhundert.","Er beendete den Dreißigjährigen Krieg."],
-["In welchem Jahr sank die Titanic auf ihrer Jungfernfahrt?","",1912,"Im 20. Jahrhundert.","Zwei Jahre vor Beginn des Ersten Weltkriegs."],
+["In welchem Jahr besiegelte der englische König Johann Ohneland die Magna Carta?","",1215,"Im selben Jahr tagte in Rom das Vierte Laterankonzil.","Im 13. Jahrhundert."],
+["In welchem Jahr wurde in Münster und Osnabrück der Westfälische Frieden geschlossen?","",1648,"Im selben Jahr erkannte Spanien die Unabhängigkeit der Niederlande an.","Er beendete den Dreißigjährigen Krieg."],
+["In welchem Jahr sank die Titanic auf ihrer Jungfernfahrt?","",1912,"Im selben Jahr erreichte Robert Scott den Südpol – wenige Wochen nach Amundsen.","Zwei Jahre vor Beginn des Ersten Weltkriegs."],
 ["Wie viele Jahre dauerte der Hundertjährige Krieg zwischen England und Frankreich wirklich?","Jahre",116,"Er begann 1337.","Er endete 1453 – im selben Jahr fiel Konstantinopel."],
-["In welchem Jahr wurde die Universität Heidelberg gegründet – die älteste Deutschlands?","",1386,"Im Spätmittelalter.","Im 14. Jahrhundert."],
+["In welchem Jahr wurde die Universität Heidelberg gegründet – die älteste Deutschlands?","",1386,"Im selben Jahr siegten die Eidgenossen in der Schlacht bei Sempach.","Im 14. Jahrhundert."],
 ["Im Jahr wie viel vor Christus wurde Rom der Sage nach gegründet?","Jahr v. Chr.",753,"Mehr als 500 Jahre vor Caesars Tod.","Zwischen 700 und 800 v. Chr."],
-["In welchem Jahr wurde Karl der Große in Rom zum Kaiser gekrönt?","",800,"Am ersten Weihnachtstag.","Ein glattes Jahrhundert."],
-["In welchem Jahr veröffentlichte Martin Luther seine 95 Thesen?","",1517,"Im 16. Jahrhundert.","Ein Jahr nach dem Bayerischen Reinheitsgebot."],
-["In welchem Jahr wurde die Berliner Mauer gebaut?","",1961,"Sie stand 28 Jahre.","Im selben Jahr flog Juri Gagarin ins All."],
+["In welchem Jahr wurde Karl der Große in Rom zum Kaiser gekrönt?","",800,"Gut 320 Jahre nach dem Ende des Weströmischen Reiches (476).","Ein glattes Jahrhundert."],
+["In welchem Jahr veröffentlichte Martin Luther seine 95 Thesen?","",1517,"Im selben Jahr eroberten die Osmanen Kairo.","Ein Jahr nach dem Bayerischen Reinheitsgebot."],
+["In welchem Jahr wurde die Berliner Mauer gebaut?","",1961,"Im selben Jahr flog Juri Gagarin als erster Mensch ins All.","Im selben Jahr flog Juri Gagarin ins All."],
 ["Wie viele Jahre gab es die DDR?","Jahre",41,"Gegründet im selben Jahr wie die Bundesrepublik.","Sie endete im Oktober 1990."],
-["In welchem Jahr erreichte Christoph Kolumbus Amerika?","",1492,"Im 15. Jahrhundert.","Im selben Jahr fiel Granada, das letzte maurische Reich in Spanien."]],
+["In welchem Jahr erreichte Christoph Kolumbus Amerika?","",1492,"Im selben Jahr fiel Granada, das letzte maurische Reich in Spanien.","Im selben Jahr fiel Granada, das letzte maurische Reich in Spanien."]
+],
 "Geld":[
 ["Für wie viele Millionen Dollar wurde Leonardo da Vincis „Salvator Mundi“ 2017 versteigert?","Mio. $",450.3,"Das teuerste je versteigerte Gemälde.","Mehr als 400 Millionen."],
 ["Wie viele Dollar kostete das allererste iPhone 2007 in den USA (4 GB)?","$",499,"Mit Zweijahresvertrag.","Die 8-GB-Version kostete 100 Dollar mehr."],
@@ -249,7 +264,8 @@ const RAW={
 ["Wie viele Bitcoin zahlte ein Programmierer 2010 für zwei Pizzen?","Bitcoin",10000,"Heute wären das hunderte Millionen Dollar.","Eine glatte Zahl mit vier Nullen."],
 ["Für wie viele Milliarden Dollar kaufte Elon Musk 2022 Twitter?","Mrd. $",44,"Er bot 54,20 Dollar pro Aktie.","Zwischen 40 und 50 Milliarden."],
 ["Für wie viele Milliarden Dollar kaufte Facebook 2014 WhatsApp – rund?","Mrd. $",19,"Instagram hatte Facebook 2012 für 1 Milliarde gekauft.","Zwischen 15 und 25 Milliarden."],
-["Für wie viele Millionen Dollar kauften die USA 1867 Alaska von Russland?","Mio. $",7.2,"Umgerechnet rund 2 Cent pro Acre.","Zwischen 5 und 10 Millionen."]],
+["Für wie viele Millionen Dollar kauften die USA 1867 Alaska von Russland?","Mio. $",7.2,"Umgerechnet rund 2 Cent pro Acre.","Zwischen 5 und 10 Millionen."]
+],
 "Tiere":[
 ["Wie viele Herzen hat ein Oktopus?","Herzen",3,"Mehr als ein Mensch.","Zwei davon pumpen Blut nur durch die Kiemen."],
 ["Wie viele Augen hat eine Honigbiene?","Augen",5,"Zwei große Facettenaugen sieht man sofort.","Dazu kommen kleine Punktaugen auf dem Scheitel."],
@@ -260,7 +276,8 @@ const RAW={
 ["Wie viele Zehen hat eine Katze insgesamt?","Zehen",18,"Vorne hat sie mehr als hinten.","Hinten je vier."],
 ["Wie viele km/h schafft ein Strauß im Sprint – rund?","km/h",70,"Schneller als jeder Mensch.","Fast doppelt so schnell wie Usain Bolt im Schnitt."],
 ["Wie viele Tonnen kann ein Afrikanischer Elefantenbulle wiegen – rund?","Tonnen",6,"Schwerstes Landtier der Erde.","So viel wie etwa vier Mittelklasse-Autos."],
-["Wie viele Mägen hat eine Kuh?","Mägen",4,"Mehr als einer.","Einer davon heißt Pansen."]],
+["Wie viele Mägen hat eine Kuh?","Mägen",4,"Mehr als einer.","Einer davon heißt Pansen."]
+],
 "Anatomie":[
 ["Wie viele Knochen hat ein erwachsener Mensch?","Knochen",206,"Ein Baby hat deutlich mehr – einige wachsen später zusammen.","Über 200."],
 ["Wie viele Zähne hat ein Erwachsener – Weisheitszähne mitgezählt?","Zähne",32,"Kinder haben 20 Milchzähne.","Vier davon sind Weisheitszähne."],
@@ -270,59 +287,65 @@ const RAW={
 ["Wie viele Chromosomen stecken in einer menschlichen Körperzelle?","Chromosomen",46,"Sie kommen in Paaren vor.","Mehr als 40."],
 ["Wie viele Lungenlappen hat ein Mensch insgesamt?","Lappen",5,"Rechts mehr als links.","Links ist Platz fürs Herz – dort sind es zwei."],
 ["Wie viele Knochen stecken in einer menschlichen Hand – mit Handwurzel?","Knochen",27,"Allein die Finger haben 14.","Die Handwurzel hat 8."],
-["Wie viele Liter Blut hat ein Erwachsener ungefähr?","Liter",5,"Etwa 7 bis 8 % des Körpergewichts.","Bei der Blutspende gibt man einen halben Liter ab."]],
+["Wie viele Liter Blut hat ein Erwachsener ungefähr?","Liter",5,"Etwa 7 bis 8 % des Körpergewichts.","Bei der Blutspende gibt man einen halben Liter ab."]
+],
 "Technik":[
-["In welchem Jahr stellte Steve Jobs das erste iPhone vor?","",2007,"Im 21. Jahrhundert.","Zwei Jahre nach dem Start von YouTube."],
-["In welchem Jahr wurde die erste SMS verschickt?","",1992,"Der Text lautete „Merry Christmas“.","In den 1990ern."],
-["In welchem Jahr wurde Google gegründet?","",1998,"In den 1990ern.","Zwei Jahre vor der Jahrtausendwende."],
-["In welchem Jahr ging das World Wide Web öffentlich online?","",1991,"Erfunden am CERN in Genf.","Ein Jahr nach der Wiedervereinigung."],
-["In welchem Jahr stellte Konrad Zuse den Z3 fertig – den ersten funktionsfähigen Computer?","",1941,"Während des Zweiten Weltkriegs.","Im selben Jahr griff Japan Pearl Harbor an."],
-["In welchem Jahr wurde Apple gegründet?","",1976,"In einer Garage in Kalifornien.","Zwei Jahre nach dem ersten VW Golf."],
+["In welchem Jahr stellte Steve Jobs das erste iPhone vor?","",2007,"Im selben Jahr erschien der letzte Harry-Potter-Band.","Zwei Jahre nach dem Start von YouTube."],
+["In welchem Jahr wurde die erste SMS verschickt?","",1992,"Im selben Jahr fanden die Olympischen Sommerspiele in Barcelona statt.","In den 1990ern."],
+["In welchem Jahr wurde Google gegründet?","",1998,"Im selben Jahr wurde Frankreich im eigenen Land Fußball-Weltmeister.","Zwei Jahre vor der Jahrtausendwende."],
+["In welchem Jahr ging das World Wide Web öffentlich online?","",1991,"Im selben Jahr zerfiel die Sowjetunion.","Ein Jahr nach der Wiedervereinigung."],
+["In welchem Jahr stellte Konrad Zuse den Z3 fertig – den ersten funktionsfähigen Computer?","",1941,"Im selben Jahr griff Japan Pearl Harbor an.","Im selben Jahr griff Japan Pearl Harbor an."],
+["In welchem Jahr wurde Apple gegründet?","",1976,"Im selben Jahr fanden die Olympischen Sommerspiele in Montreal statt.","Zwei Jahre nach dem ersten VW Golf."],
 ["Wie viele Megabyte passten auf eine 3,5-Zoll-HD-Diskette?","MB",1.44,"Weniger als ein einziges Handyfoto heute.","Mehr als 1,4 MB."],
 ["Wie viele Zeichen durfte ein Tweet bis 2017 haben?","Zeichen",140,"Angelehnt an die SMS-Länge von 160 Zeichen.","Seit 2017 ist es das Doppelte."],
-["In welchem Jahr wurde YouTube gegründet?","",2005,"Das erste Video zeigt den Zoo von San Diego.","Ein Jahr später kaufte Google die Plattform."],
-["In welchem Jahr kam der erste Game Boy auf den Markt?","",1989,"Mit dabei: Tetris.","Im Jahr des Mauerfalls."],
-["Wie viele Zeichen umfasst der ursprüngliche ASCII-Zeichensatz?","Zeichen",128,"Er nutzt 7 Bit.","Eine Zweierpotenz."]],
+["In welchem Jahr wurde YouTube gegründet?","",2005,"Im selben Jahr wurde Angela Merkel zum ersten Mal Bundeskanzlerin.","Ein Jahr später kaufte Google die Plattform."],
+["In welchem Jahr kam der erste Game Boy auf den Markt?","",1989,"Im selben Jahr fiel die Berliner Mauer.","Im Jahr des Mauerfalls."],
+["Wie viele Zeichen umfasst der ursprüngliche ASCII-Zeichensatz?","Zeichen",128,"Er nutzt 7 Bit.","Eine Zweierpotenz."]
+],
 "Musik":[
 ["Wie viele Tasten hat ein normales Klavier?","Tasten",88,"Davon sind 36 schwarz.","Mehr als 80."],
 ["Wie viele Sinfonien hat Beethoven vollendet?","Sinfonien",9,"Die letzte enthält die „Ode an die Freude“.","Weniger als zehn."],
 ["Wie alt wurde Wolfgang Amadeus Mozart?","Jahre",35,"Geboren 1756.","Gestorben im Jahr, als das Brandenburger Tor fertig wurde."],
-["In welchem Jahr fand der erste Eurovision Song Contest statt?","",1956,"Gastgeber war die Schweiz, in Lugano.","In den 1950ern."],
+["In welchem Jahr fand der erste Eurovision Song Contest statt?","",1956,"Im selben Jahr schlug die Sowjetunion den Volksaufstand in Ungarn nieder.","In den 1950ern."],
 ["Wie oft hat Deutschland den Eurovision Song Contest gewonnen?","Siege",2,"Einmal mit „Ein bißchen Frieden“.","Zuletzt 2010 in Oslo."],
-["In welchem Jahr erschien „Thriller“, das meistverkaufte Album aller Zeiten?","",1982,"In den 1980ern.","Im selben Jahr gewann Nicole den ESC."],
+["In welchem Jahr erschien „Thriller“, das meistverkaufte Album aller Zeiten?","",1982,"Im selben Jahr gewann Nicole mit „Ein bißchen Frieden“ den ESC.","Im selben Jahr gewann Nicole den ESC."],
 ["Wie viele Sekunden dauert „Bohemian Rhapsody“ von Queen?","Sekunden",355,"Länger als 5 Minuten.","Knapp unter 6 Minuten."],
 ["Wie viele Halbtonschritte hat eine Oktave?","Halbtöne",12,"Zähl auf dem Klavier weiße und schwarze Tasten zusammen.","So viele wie Monate im Jahr."],
-["In welchem Jahr fand das Woodstock-Festival statt?","",1969,"In den 1960ern.","Wenige Wochen nach der ersten Mondlandung."],
-["In welchem Jahr starb Elvis Presley?","",1977,"Er wurde 42 Jahre alt.","In den 1970ern."]],
+["In welchem Jahr fand das Woodstock-Festival statt?","",1969,"Im selben Sommer landeten die ersten Menschen auf dem Mond.","Wenige Wochen nach der ersten Mondlandung."],
+["In welchem Jahr starb Elvis Presley?","",1977,"Im selben Jahr kam der erste „Star Wars“-Film ins Kino.","In den 1970ern."]
+],
 "Promis":[
 ["Wie viele Jahre war Angela Merkel Bundeskanzlerin?","Jahre",16,"Gewählt 2005.","Genauso lange wie Helmut Kohl."],
 ["Wie viele Jahre saß Queen Elizabeth II. auf dem Thron?","Jahre",70,"Sie wurde 1952 Königin.","Sie starb 2022."],
 ["Wie alt wurde Albert Einstein?","Jahre",76,"Geboren 1879 in Ulm.","Gestorben 1955."],
-["In welchem Jahr wurde Elon Musk geboren?","",1971,"In Pretoria, Südafrika.","In den 1970ern."],
+["In welchem Jahr wurde Elon Musk geboren?","",1971,"Im selben Jahr startete im Fernsehen „Die Sendung mit der Maus“.","In den 1970ern."],
 ["Wie viele Zentimeter misst Dirk Nowitzki?","cm",213,"Über 2 Meter.","Fast genau sieben Fuß."],
 ["Wie oft gewann Arnold Schwarzenegger den Titel „Mr. Olympia“?","Titel",7,"Seinen ersten holte er 1970.","Sein letzter kam 1980 nach einem Comeback."],
 ["Wie oft wurde Meryl Streep für einen Oscar nominiert?","Nominierungen",21,"Rekord für Schauspieler.","Gewonnen hat sie dreimal."],
 ["Der wievielte Präsident der USA war Barack Obama?","Nummer",44,"Sein Vorgänger: George W. Bush.","Donald Trump war danach der 45."],
-["In welchem Jahr wurde Helene Fischer geboren?","",1984,"In Krasnojarsk, Sibirien.","Im selben Jahr wurde Tetris erfunden."]],
+["In welchem Jahr wurde Helene Fischer geboren?","",1984,"Im selben Jahr wurde in Moskau Tetris erfunden.","Im selben Jahr wurde Tetris erfunden."]
+],
 "Autos":[
-["In welchem Jahr meldete Carl Benz sein Automobil zum Patent an?","",1886,"Im 19. Jahrhundert.","Im selben Jahr wurde Coca-Cola erfunden."],
+["In welchem Jahr meldete Carl Benz sein Automobil zum Patent an?","",1886,"Im selben Jahr wurde in Atlanta Coca-Cola erfunden.","Im selben Jahr wurde Coca-Cola erfunden."],
 ["Für wie viele Millionen Euro wurde 2022 ein Mercedes 300 SLR Uhlenhaut-Coupé verkauft?","Mio. €",135,"Das teuerste Auto, das je verkauft wurde.","Mehr als 100 Millionen."],
 ["Wie viele Millionen VW Käfer wurden insgesamt gebaut?","Mio.",21.5,"Gebaut bis 2003 – zuletzt in Mexiko.","Mehr als 20 Millionen."],
 ["Mit wie viel km/h stellte ein Bugatti Chiron 2019 seinen Rekord auf?","km/h",490.48,"Als erstes Serienauto schneller als 300 Meilen pro Stunde.","Knapp unter 500 km/h."],
-["In welchem Jahr lief der erste VW Golf vom Band?","",1974,"Er löste den Käfer ab.","Im Jahr der Fußball-WM in Deutschland."],
-["In welchem Jahr wurde der Porsche 911 vorgestellt?","",1963,"Damals hieß er noch 901.","Im selben Jahr startete die Bundesliga."],
-["In welchem Jahr wurde die erste deutsche Autobahn zwischen Köln und Bonn eröffnet?","",1932,"Noch in der Weimarer Republik.","Eröffnet von Konrad Adenauer als Kölner Oberbürgermeister."],
+["In welchem Jahr lief der erste VW Golf vom Band?","",1974,"Im selben Jahr fand die Fußball-WM in Deutschland statt.","Im Jahr der Fußball-WM in Deutschland."],
+["In welchem Jahr wurde der Porsche 911 vorgestellt?","",1963,"Im selben Jahr wurde John F. Kennedy in Dallas ermordet.","Im selben Jahr startete die Bundesliga."],
+["In welchem Jahr wurde die erste deutsche Autobahn zwischen Köln und Bonn eröffnet?","",1932,"Im selben Jahr fanden die Olympischen Spiele in Los Angeles statt.","Eröffnet von Konrad Adenauer als Kölner Oberbürgermeister."],
 ["Wie viele Millionen Ford Model T wurden gebaut?","Mio.",15,"„Jede Farbe, solange sie schwarz ist.“","Weniger als der VW Käfer (21,5 Mio.)."],
-["Wie oft wurde Michael Schumacher Formel-1-Weltmeister?","Titel",7,"Die ersten beiden mit Benetton.","Fünf davon mit Ferrari in Folge."]],
+["Wie oft wurde Michael Schumacher Formel-1-Weltmeister?","Titel",7,"Die ersten beiden mit Benetton.","Fünf davon mit Ferrari in Folge."]
+],
 "Film & TV":[
-["In welchem Jahr lief der erste „Tatort“?","",1970,"Der Titel: „Taxi nach Leipzig“.","Ein glattes Jahrzehnt."],
+["In welchem Jahr lief der erste „Tatort“?","",1970,"Im selben Jahr kniete Willy Brandt in Warschau nieder.","Ein glattes Jahrzehnt."],
 ["Wie viele Minuten dauert der Film „Titanic“?","Minuten",194,"Über drei Stunden.","Zwischen 190 und 200."],
 ["Wie viele Zentimeter hoch ist die Mona Lisa?","cm",77,"Kleiner, als viele denken.","Sie ist 53 cm breit."],
 ["Wie viele Bände hat die Harry-Potter-Hauptreihe?","Bände",7,"Je ein Band pro Schuljahr in Hogwarts.","Der letzte wurde in zwei Filme geteilt."],
-["In welchem Jahr kam der erste James-Bond-Film „James Bond jagt Dr. No“ ins Kino?","",1962,"Bond: Sean Connery.","Ein Jahr nach dem Mauerbau."],
+["In welchem Jahr kam der erste James-Bond-Film „James Bond jagt Dr. No“ ins Kino?","",1962,"Im selben Jahr hielt die Kubakrise die Welt in Atem.","Ein Jahr nach dem Mauerbau."],
 ["Wie viele Filme gehören zur Skywalker-Saga von Star Wars?","Filme",9,"Aufgeteilt in Trilogien.","Mehr als sechs."],
-["In welchem Jahr lief die erste reguläre Folge der „Simpsons“ in den USA?","",1989,"In den 1980ern.","Im Jahr des Mauerfalls."],
-["In welchem Jahr startete „Die Sendung mit der Maus“?","",1971,"Im Ersten, sonntags.","In den 1970ern."]],
+["In welchem Jahr lief die erste reguläre Folge der „Simpsons“ in den USA?","",1989,"Im selben Jahr fiel die Berliner Mauer.","Im Jahr des Mauerfalls."],
+["In welchem Jahr startete „Die Sendung mit der Maus“?","",1971,"Im selben Jahr erhielt Willy Brandt den Friedensnobelpreis.","In den 1970ern."]
+],
 "Deutschland":[
 ["Wie viele Bundesländer hat Deutschland?","Länder",16,"Drei davon sind Stadtstaaten.","Seit 1990 fünf mehr als zuvor."],
 ["Wie viele Quadratkilometer ist Bayern groß?","km²",70542,"Das größte Bundesland.","Gut ein Fünftel von Deutschland."],
@@ -331,14 +354,15 @@ const RAW={
 ["Wie viele Millionen Menschen leben in Deutschland – rund?","Mio.",83,"Mehr als in jedem anderen EU-Land.","Über 80 Millionen."],
 ["Wie viele Kilometer fließt der Rhein durch Deutschland?","km",865,"Insgesamt ist er über 1.200 km lang.","Gut zwei Drittel davon in Deutschland."],
 ["Wie viele Kilometer misst Deutschland von Nord nach Süd – Luftlinie, rund?","km",876,"Von Sylt bis ins Allgäu.","Weniger als 900 km."],
-["In welchem Jahr trat das Grundgesetz in Kraft?","",1949,"Am 24. Mai.","Vier Jahre nach Kriegsende."],
+["In welchem Jahr trat das Grundgesetz in Kraft?","",1949,"Im selben Jahr wurde die NATO gegründet.","Vier Jahre nach Kriegsende."],
 ["An welchem Tag im Oktober 1990 wurde Deutschland wiedervereinigt?","Tag",3,"Heute ein Feiertag.","In der ersten Oktoberwoche."],
 ["Wie viele Sitze hat der Bundestag seit der Wahl 2025?","Sitze",630,"Vorher waren es über 730.","Die Wahlrechtsreform hat die Zahl fest gedeckelt."],
 ["Wie viele Bundeskanzler hatte Deutschland bis einschließlich Friedrich Merz?","Kanzler",10,"Der erste: Konrad Adenauer.","Nur eine Frau war darunter."],
-["Seit welchem Jahr haben deutsche Postleitzahlen fünf Stellen?","",1993,"Nach der Wiedervereinigung.","Drei Jahre danach."],
+["Seit welchem Jahr haben deutsche Postleitzahlen fünf Stellen?","",1993,"Im selben Jahr trat der Vertrag von Maastricht in Kraft – die EU entstand.","Drei Jahre danach."],
 ["Wie viele Ostfriesische Inseln sind bewohnt?","Inseln",7,"Merkspruch: „Welcher Seemann liegt bei Nanni im Bett?“","Weniger als zehn."],
 ["Wie viele Meter hoch ist der Berliner Fernsehturm?","m",368,"Das höchste Bauwerk Deutschlands.","Mehr als 350 m."],
-["In welchem Jahr kam das Euro-Bargeld nach Deutschland?","",2002,"Am 1. Januar.","Drei Jahre nach Einführung des Euro als Buchgeld."]],
+["In welchem Jahr kam das Euro-Bargeld nach Deutschland?","",2002,"Im selben Jahr wurde Brasilien zum fünften Mal Weltmeister – im Finale gegen Deutschland.","Drei Jahre nach Einführung des Euro als Buchgeld."]
+],
 "Geographie":[
 ["Wie viele Meter hoch ist die Zugspitze?","m",2962,"Der höchste Berg Deutschlands.","Der Mont Blanc ist gut 1.800 m höher."],
 ["Wie viele Staaten Afrikas sind Mitglied der Vereinten Nationen?","Staaten",54,"Mehr als ein Viertel aller UN-Mitglieder.","Mehr als 50."],
@@ -346,15 +370,17 @@ const RAW={
 ["Wie viele Quadratkilometer groß ist der Bodensee?","km²",536,"Drei Länder teilen sich das Ufer.","Größer als Bremen (rund 420 km²)."],
 ["Wie viele Nachbarländer hat Deutschland?","Staaten",9,"Im Norden nur eins: Dänemark.","Weniger als zehn."],
 ["Über wie viele Zeitzonen erstreckt sich Russland?","Zeitzonen",11,"Mehr als die USA.","Von Kaliningrad bis Kamtschatka: zweistellig."],
-["Wie viele Kilometer sind es per Luftlinie von Berlin nach München?","km",504,"Mit dem schnellsten ICE rund vier Stunden.","Etwas mehr als 500 km."]],
+["Wie viele Kilometer sind es per Luftlinie von Berlin nach München?","km",504,"Mit dem schnellsten ICE rund vier Stunden.","Etwas mehr als 500 km."]
+],
 "Bauwerke":[
 ["Wie viele Meter hoch ist der Burj Khalifa in Dubai?","m",828,"Das höchste Gebäude der Welt.","Mehr als doppelt so hoch wie der Berliner Fernsehturm."],
 ["Wie viele Meter misst der Eiffelturm heute – mit Antenne?","m",330,"Gebaut zur Weltausstellung 1889.","Über 300 m."],
 ["Wie viele Meter hoch sind die Türme des Kölner Doms?","m",157,"Von 1880 bis 1884 das höchste Gebäude der Welt.","Zwischen 150 und 160."],
 ["Wie viele Meter hoch ist die Freiheitsstatue – ohne Sockel?","m",46,"Ein Geschenk Frankreichs von 1886.","Mit Sockel ist sie gut doppelt so hoch."],
-["In welchem Jahr wurde das Brandenburger Tor fertiggestellt?","",1791,"Im 18. Jahrhundert.","Im Todesjahr Mozarts."],
+["In welchem Jahr wurde das Brandenburger Tor fertiggestellt?","",1791,"Im selben Jahr starb Wolfgang Amadeus Mozart.","Im Todesjahr Mozarts."],
 ["Wie viele Meter hoch war die Cheops-Pyramide ursprünglich?","m",146.6,"Fast 4.000 Jahre lang das höchste Bauwerk der Welt.","Knapp unter 150 m."],
-["In welchem Jahr wurde die Golden Gate Bridge eröffnet?","",1937,"In den 1930ern.","Fünf Jahre nach der ersten deutschen Autobahn."]],
+["In welchem Jahr wurde die Golden Gate Bridge eröffnet?","",1937,"Im selben Jahr verunglückte das Luftschiff „Hindenburg“ in Lakehurst.","Fünf Jahre nach der ersten deutschen Autobahn."]
+],
 "Wissenschaft & Weltraum":[
 ["Bei wie viel Grad Fahrenheit kocht Wasser?","°F",212,"Gefrieren tut es bei 32 °F.","Über 200."],
 ["Wie viele chemische Elemente sind heute bekannt und benannt?","Elemente",118,"Das schwerste heißt Oganesson.","Über 100."],
@@ -362,23 +388,26 @@ const RAW={
 ["Wie viele Kilometer ist der Mond im Mittel von der Erde entfernt?","km",384400,"Licht braucht dafür gut eine Sekunde.","Knapp zehnmal der Erdumfang."],
 ["Wie viele Kilometer legt Licht in einer Sekunde zurück?","km/s",299792,"In einer Sekunde rund 7,5-mal um die Erde.","Knapp unter 300.000."],
 ["Wie viele Planeten hat unser Sonnensystem?","Planeten",8,"Seit 2006 einer weniger als vorher.","Weniger als zehn."],
-["In welchem Jahr betrat der erste Mensch den Mond?","",1969,"Neil Armstrong, Apollo 11.","Im Sommer von Woodstock."],
+["In welchem Jahr betrat der erste Mensch den Mond?","",1969,"Im selben Sommer fand das Woodstock-Festival statt.","Im Sommer von Woodstock."],
 ["Wie viele Millionen Kilometer ist die Erde im Mittel von der Sonne entfernt?","Mio. km",149.6,"Sonnenlicht braucht rund 8 Minuten zu uns.","Knapp unter 150 Millionen."],
 ["Wie viele Erdtage dauert ein Jahr auf dem Mars?","Tage",687,"Fast doppelt so lang wie unser Jahr.","Zwischen 650 und 700."],
-["In welchem Jahr flog Juri Gagarin als erster Mensch ins All?","",1961,"Acht Jahre vor der Mondlandung.","Im Jahr des Mauerbaus."]],
+["In welchem Jahr flog Juri Gagarin als erster Mensch ins All?","",1961,"Im selben Jahr wurde die Berliner Mauer gebaut.","Im Jahr des Mauerbaus."]
+],
 "Essen & Trinken":[
-["In welchem Jahr fand das erste Oktoberfest statt?","",1810,"Anlass war eine königliche Hochzeit.","Im 19. Jahrhundert."],
-["In welchem Jahr wurde das Bayerische Reinheitsgebot erlassen?","",1516,"Erlaubt waren nur Wasser, Gerste und Hopfen.","Ein Jahr vor Luthers Thesen."],
-["In welchem Jahr kam Nutella unter diesem Namen auf den Markt?","",1964,"Erfunden von Ferrero in Italien.","In den 1960ern."],
-["In welchem Jahr wurde Haribo gegründet?","",1920,"Der Name steckt drin: Hans Riegel, Bonn.","Nach dem Ersten Weltkrieg."],
-["In welchem Jahr wurde Coca-Cola erfunden?","",1886,"Zuerst in einer Apotheke in Atlanta verkauft.","Im selben Jahr wie Benz' Motorwagen-Patent."],
-["In welchem Jahr erfand Herta Heuwer in Berlin die Currywurst?","",1949,"Nach dem Zweiten Weltkrieg.","Im Gründungsjahr der Bundesrepublik."]],
+["In welchem Jahr fand das erste Oktoberfest statt?","",1810,"Im selben Jahr wurde in Berlin die heutige Humboldt-Universität gegründet.","Im 19. Jahrhundert."],
+["In welchem Jahr wurde das Bayerische Reinheitsgebot erlassen?","",1516,"Im selben Jahr erschien Thomas Morus' Buch „Utopia“.","Ein Jahr vor Luthers Thesen."],
+["In welchem Jahr kam Nutella unter diesem Namen auf den Markt?","",1964,"Im selben Jahr fanden in Tokio die ersten Olympischen Spiele in Asien statt.","In den 1960ern."],
+["In welchem Jahr wurde Haribo gegründet?","",1920,"Im selben Jahr nahm der Völkerbund seine Arbeit auf.","Nach dem Ersten Weltkrieg."],
+["In welchem Jahr wurde Coca-Cola erfunden?","",1886,"Im selben Jahr wurde in New York die Freiheitsstatue eingeweiht.","Im selben Jahr wie Benz' Motorwagen-Patent."],
+["In welchem Jahr erfand Herta Heuwer in Berlin die Currywurst?","",1949,"Im selben Jahr wurde Konrad Adenauer erster Bundeskanzler.","Im Gründungsjahr der Bundesrepublik."]
+],
 "Alltag & Spiel":[
 ["Wie viele Augen hat ein normaler Würfel – alle Seiten zusammen?","Augen",21,"Gegenüberliegende Seiten ergeben immer 7.","Zwischen 20 und 25."],
 ["Mit wie vielen Karten wird Skat gespielt?","Karten",32,"Jeder der drei Spieler bekommt zehn.","Zwei liegen im Skat."],
 ["Wie viele Felder hat die Laufbahn bei „Mensch ärgere Dich nicht“ – ohne Start- und Zielfelder?","Felder",40,"Ausgelegt für vier Spieler.","Je Spieler ein Viertel – zehn Felder."],
-["In welchem Jahr erfand Ernő Rubik den Zauberwürfel?","",1974,"In Budapest.","Im Jahr der Fußball-WM in Deutschland."],
-["In welchem Jahr wurde Tetris erfunden?","",1984,"In Moskau.","In den 1980ern."]]
+["In welchem Jahr erfand Ernő Rubik den Zauberwürfel?","",1974,"Im selben Jahr fand die Fußball-WM in Deutschland statt.","Im Jahr der Fußball-WM in Deutschland."],
+["In welchem Jahr wurde Tetris erfunden?","",1984,"Im selben Jahr startete in Deutschland das Privatfernsehen.","In den 1980ern."]
+]
 };
 const Q=[];for(const c in RAW)for(const [q,u,a,h1,h2] of RAW[c])Q.push({c,q,u,a,h:[h1,h2]});
 const CATS=Object.keys(RAW);
@@ -409,6 +438,29 @@ const DEV=load("sp-dev")||(()=>{const d=Math.random().toString(36).slice(2,12);s
 let H=null,P=null,peer=null,netState="aus",sure="";
 const conns=new Map(); // peerId -> {c, idx}
 
+/* ================= HINWEISE ================= */
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const isBound=t=>/^(Mehr|Weniger|Zwischen|Unter |Über |Knapp|Etwas|Gut |Fast |Rund )/.test(t)||/^In den \d{4}ern\.?$/.test(t)||/Jahrhundert\.?$/.test(t);
+function rangeHint(q,r){
+  const a=q.a;
+  if(q.u===""){ // Jahr: 20-Jahres-Fenster auf 5er-Grenzen, Antwort zufällig darin
+    let lo=Math.floor((a-2-Math.floor(r()*16))/5)*5;if(lo>a)lo-=5;let hi=lo+20;if(hi<a)hi+=5;
+    return `Das Jahr liegt zwischen ${lo} und ${hi}.`;
+  }
+  const r1=0.05+r()*0.20,lo0=a*(1-r1),hi0=a*(1+0.30-r1),w=hi0-lo0;
+  const p=10**Math.floor(Math.log10(w/4));let st=[1,2,5,10].map(m=>m*p).find(x=>x>=w/4)||10*p;
+  if(Number.isInteger(a))st=Math.max(1,Math.round(st));
+  let lo=Math.floor(lo0/st)*st,hi=Math.ceil(hi0/st)*st;
+  const f=v=>fmt(+v.toPrecision(12));
+  return `Die Antwort liegt zwischen ${f(lo)} und ${f(hi)}.`;
+}
+function hintsFor(qi){
+  const q=Q[qi];
+  if(q.u!==""&&Math.abs(q.a)<12)return q.h; // bei kleinen Zahlen verrät eine Spanne zu viel
+  const h1=q.u===""?q.h[0]:(isBound(q.h[0])&&!isBound(q.h[1])?q.h[1]:q.h[0]);
+  return [h1,rangeHint(q,rng(((H&&H.seed)||1)*7919+qi))];
+}
+
 /* ================= DIGITALE CHIPS ================= */
 const BET0={on:false,stack:1000,sb:10,bb:20,inc:0};
 const B=()=>H.bet&&H.bet.on;
@@ -421,7 +473,7 @@ const potSum=()=>H.seats.reduce((a,s)=>a+(s.inv||0),0);
 function needs(s){if(!canAct(s))return false;if(s.bet<H.curBet)return true;return !s.acted&&H.seats.some(x=>x!==s&&canAct(x))}
 function put(s,amt){amt=Math.max(0,Math.min(Math.floor(amt),s.chips));s.chips-=amt;s.bet+=amt;s.inv+=amt;if(s.chips===0)s.allin=true;return amt}
 function startHand(){
-  for(const s of H.seats)Object.assign(s,{inv:0,bet:0,acted:false,allin:false});
+  for(const s of H.seats)Object.assign(s,{inv:0,bet:0,acted:false,allin:false,pre:null,ready:false});
   H.payout=null;H.cur=-1;H.curBet=0;H.minRaise=0;H.sbI=-1;H.bbI=-1;
   if(!B())return;
   for(const s of H.seats)if(s.out){s.fold=true}
@@ -437,8 +489,27 @@ function startStreet(n){
   for(const s of H.seats)s.acted=false;
   H.minRaise=blinds().bb;
   H.cur=inHand().length<2?-1:nxt(n===1?H.bbI:H.dealer,s=>needs(s));
+  autoPre();
 }
-function act(i,a,to){
+function act(i,a,to){actCore(i,a,to);autoPre();draw()}
+function setPre(i,a){
+  const s=H.seats[i];if(!B()||!s||H.phase!=="play"||H.stage>3||s.fold||s.out||s.allin)return;
+  if(!a){s.pre=null;return draw()}
+  if(!["check","call","cf"].includes(a)||(H.stage>=1&&H.cur===i))return;
+  s.pre={a,amt:H.curBet,st:H.stage};draw();
+}
+function autoPre(){
+  for(let k=0;k<20&&H.stage>=1&&H.stage<=3&&H.cur>=0;k++){
+    const i=H.cur,s=H.seats[i],p=s.pre;if(!p)return;s.pre=null;
+    if(!(p.st===H.stage||(p.st===0&&H.stage===1)))return;
+    const toCall=H.curBet-s.bet;
+    if(p.a==="cf")actCore(i,toCall>0?"fold":"check");
+    else if(p.a==="check"){if(toCall>0)return;actCore(i,"check")}
+    else if(p.a==="call"){if(H.curBet!==p.amt)return;actCore(i,toCall>0?"call":"check")}
+    if(H.cur===i)return;
+  }
+}
+function actCore(i,a,to){
   const s=H.seats[i];if(!B()||!s||H.phase!=="play"||H.stage>3)return;
   if(a==="fold"){if(s.fold||s.out)return;s.fold=true;s.foldAt=now();s.acted=true}
   else{
@@ -462,7 +533,7 @@ function act(i,a,to){
     if(inHand().length<2)H.cur=-1;
     else if(H.cur===i||H.cur===-1||!needs(H.seats[H.cur]))H.cur=nxt(i,x=>needs(x));
   }
-  draw();
+  if(a==="fold")s.pre=null;
 }
 function payout(){
   if(!B()||H.payout)return;
@@ -535,6 +606,27 @@ function setRaise(i,v,full){
   g.dataset.to=v;g.dataset.act=v>=mx?"allin":"raise";g.textContent=(v>=mx?"All-in":word)+" "+fmt(v);
   box.querySelectorAll(".qs").forEach(q=>q.classList.toggle("sel",+q.dataset.set===v));
 }
+function prePanel(b,idx,pre,stage){
+  const me=b.seats[idx];if(!me||me.ai||me.out)return "";
+  const toCall=Math.max(0,b.curBet-me.b),call=Math.min(toCall,me.c),sel=pre&&pre.a;
+  const btn=(a,l)=>`<button class="ghost pre ${sel===a?"sel":""}" data-pre="${a}" data-i="${idx}">${sel===a?"✓ ":""}${l}</button>`;
+  return `<div class="card prec"><h3>${stage===0?"Für Wettrunde 1 vormerken":"Vorauswahl"}</h3>
+   <p class="muted small">Wird automatisch ausgeführt, sobald du dran bist. Erhöht jemand vorher, verfällt „Check“ bzw. „Mitgehen“.</p>
+   <div class="pre3">${btn("cf","Check / Aussteigen")}${toCall===0?btn("check","Check"):btn("call",`Mitgehen ${fmt(call)}`)}</div></div>`;
+}
+function histHTML(hist,cur){
+  const rows=[...(cur?[{...cur,now:true}]:[]),...(hist||[]).slice().reverse()];
+  if(!rows.length)return "";
+  const line=h=>`<div class="hr ${h.now?"now":""}"><div class="hq"><span class="small muted">${h.now?"Diese Frage":"Frage "+h.r} · ${esc(h.c)}</span><span>${esc(h.q.length>70?h.q.slice(0,68)+"…":h.q)}</span></div>
+    <div class="ha"><b>${fmtE(h.a,h.u)} ${esc(h.u)}</b><span class="small">${h.w&&h.w.length?"→ "+esc(h.w.map((n,k)=>n+(h.gain?` +${fmt(h.gain[k])}`:"")).join(", ")):"kein Gewinner"}</span></div>
+    ${h.now?`<div class="he small">${h.e.map(e=>`<span class="${e.f?"muted":""}">${esc(e.n)} ${fmtE(e.v,h.u)}</span>`).join(" · ")}</div>`:""}</div>`;
+  return `<div class="card hist"><h3>Verlauf</h3>${rows.slice(0,8).map(line).join("")}</div>`;
+}
+function hoPanel(){
+  const cand=H.seats.map((s,i)=>({s,i})).filter(({s,i})=>i>0&&!s.gone&&online(i));
+  return `<div class="card"><h3>Leitung abgeben</h3><p class="muted small">Der neue Spielleiter übernimmt Raum, Stand und Fragen. Du spielst danach als normaler Mitspieler weiter oder verlässt den Raum.</p>
+   ${cand.length?`<div class="row">${cand.map(({s,i})=>`<button class="${sure==="ho"+i?"coral":"ghost"}" data-ho="${i}">${sure==="ho"+i?`An ${esc(s.n)} übergeben?`:esc(s.n)}</button>`).join("")}</div>`:`<p>Kein Mitspieler ist gerade verbunden.</p>`}</div>`;
+}
 function potCard(b,names){
   const turn=b.cur>=0?names[b.cur]:"";
   return `<div class="card potc"><div><p class="muted small">Pot</p><div class="potv">${fmt(b.pot)}</div></div>
@@ -558,6 +650,7 @@ function allIn(){ // Spielleiter: haben alle aktiven Plätze geschätzt?
   if(mode!=="host"||!H||H.phase!=="play"||H.stage!==0)return false;
   const a=H.seats.filter(s=>!s.gone&&!(B()&&s.out));return a.length>0&&a.every(s=>s.est!==null);
 }
+function notReady(){return H.seats.filter((s,i)=>i>0&&!s.gone&&!(B()&&s.out)&&!s.ready)}
 function myTurn(){
   if(mode==="host"&&H&&H.phase==="play"&&B()&&H.stage>=1&&H.stage<=3&&H.cur===0){const b=betInfo();return {b,i:0}}
   if(mode==="player"&&P&&P.st&&P.st.b&&P.st.you&&P.st.phase==="play"&&P.st.stage>=1&&P.st.stage<=3&&P.st.b.cur===P.st.you.idx)return {b:P.st.b,i:P.st.you.idx};
@@ -589,7 +682,7 @@ function tableHTML(list,b,me,o){
   else SPOT=null;
   const seats=vis.map((x,k)=>{
     const p=pos(k),bs=b?b.seats[x.idx]:null;
-    const tag=bs&&bs.out?"pleite":x.fold?"raus":bs&&bs.ai?"all-in":play&&st===0?(x.ok?"✓":"schätzt …"):play&&st<4&&!x.ok?"zu spät":"";
+    const tag=play&&st===4&&!(bs&&bs.out)?(x.r?"bereit ✓":"…"):bs&&bs.out?"pleite":x.fold?"raus":bs&&bs.ai?"all-in":play&&st===0?(x.ok?"✓":"schätzt …"):play&&st<4&&!x.ok?"zu spät":"";
     const dim=(bs&&bs.out)||x.fold;
     const m=b?[x.idx===b.dealer?"D":"",x.idx===b.sbI?"SB":"",x.idx===b.bbI?"BB":""].filter(Boolean).map(t=>`<i class="tk ${t==="D"?"d":""}">${t}</i>`).join(""):"";
     return `<div class="ts ${play&&st===0&&x.ok&&!dim?"okd":""} ${x.idx===turn?"turn":""} ${x.idx===openIdx?"open":""} ${dim?"dim":""} ${x.idx===me?"me":""}" style="left:${p.x}%;top:${p.y}%">
@@ -602,7 +695,10 @@ function tableHTML(list,b,me,o){
   const act=vis.filter(x=>!(b&&b.seats[x.idx].out)),done=act.filter(x=>x.ok).length,all=act.length>0&&done===act.length;
   const est=play&&st===0?`<div class="eprog ${all?"all":""}"><div class="edots">${act.map(x=>`<i class="${x.ok?"on":""}"></i>`).join("")}</div>
     <b>${all?"Alle haben geschätzt ✓":`${done} von ${act.length} geschätzt`}</b></div>`:"";
-  const mid=est?est+(b?`<p class="muted small" style="margin-top:6px">Pot ${fmt(b.pot)} · Blinds ${fmt(b.sb)}/${fmt(b.bb)}</p>`:""):b?`<p class="muted small">Pot</p><div class="tpot">${fmt(b.pot)}</div><p class="small">Blinds ${fmt(b.sb)}/${fmt(b.bb)}</p>`:
+  const rdy=act.filter(x=>x.r).length,allR=act.length>0&&rdy===act.length;
+  const rd=play&&st===4?`<div class="eprog ${allR?"all":""}"><div class="edots">${act.map(x=>`<i class="${x.r?"on":""}"></i>`).join("")}</div>
+    <b>${allR?"Alle bereit ✓":`${rdy} von ${act.length} bereit`}</b></div>`:"";
+  const mid=rd?rd+(b?`<p class="muted small" style="margin-top:6px">Pot ${fmt(b.pot)}</p>`:""):est?est+(b?`<p class="muted small" style="margin-top:6px">Pot ${fmt(b.pot)} · Blinds ${fmt(b.sb)}/${fmt(b.bb)}</p>`:""):b?`<p class="muted small">Pot</p><div class="tpot">${fmt(b.pot)}</div><p class="small">Blinds ${fmt(b.sb)}/${fmt(b.bb)}</p>`:
     `<p class="muted small">${play?STEPS[st]:o.phase==="end"?"Spiel vorbei":"Warten auf Start"}</p>`;
   const who=turn>=0?`<p class="small tl">${turn===me?"<b>Du bist dran</b>":`<b>${esc(list.find(x=>x.idx===turn).n)}</b> ist dran`}</p>`:b&&play&&st>=1&&st<=3?`<p class="small tl">Wettrunde beendet – Spielleiter macht weiter</p>`:"";
   return `<div class="tablewrap"><div class="felt"><div class="mid">${mid}</div>${spot}${seats}</div>${who}</div>`;
@@ -615,10 +711,39 @@ function moveSpot(){
 function setFill(i){const r=$("rng"+i);if(!r)return;const p=(r.value-r.min)/Math.max(1,r.max-r.min)*100;r.style.setProperty("--p",p+"%")}
 
 /* ================= SPIELLEITER ================= */
-const seatBlank=n=>({n,est:null,at:"",fold:false,foldAt:"",man:"",chips:0,inv:0,bet:0,acted:false,allin:false,out:false});
+const seatBlank=n=>({n,est:null,at:"",fold:false,foldAt:"",man:"",chips:0,inv:0,bet:0,acted:false,allin:false,out:false,ready:false,pre:null});
 const freshHost=()=>({code:newCode(),phase:"setup",cats:CATS.slice(),rounds:10,deck:[],round:0,stage:0,rid:1,closed:"",
   names:["","","","","","","",""],seats:[seatBlank("Spielleiter")],bet:{...BET0},dealer:-1,cur:-1});
 function hSave(){H.ts=Date.now();store("sp-host",H)}
+function handOver(k){
+  const x=conns&&[...conns.entries()].find(([,v])=>v.idx===k);if(!x)return;
+  H.seats[0].dev=DEV;
+  const n=H.seats.length,NH=JSON.parse(JSON.stringify(H)),m=i=>i>=0?((i-k)%n+n)%n:i;
+  NH.seats=H.seats.slice(k).concat(H.seats.slice(0,k)).map(s=>JSON.parse(JSON.stringify(s)));
+  for(const f of ["dealer","sbI","bbI","cur"])if(typeof NH[f]==="number")NH[f]=m(NH[f]);
+  NH.rot=((H.rot||0)+k)%n;
+  const nm=NH.seats.filter(s=>!s.gone).map(s=>s.n);
+  if(H.phase==="setup"){const old=H.names.map(v=>v.trim()).filter(Boolean),j=old.findIndex(v=>v.toLowerCase()===NH.seats[0].n.toLowerCase());
+    const ord=j>=0?old.slice(j).concat(old.slice(0,j)):[NH.seats[0].n,...old];NH.names=[...ord,...nm.filter(v=>!ord.some(o=>o.toLowerCase()===v.toLowerCase()))].slice(0,8)}
+  else NH.names=nm.slice(0,8);
+  while(NH.names.length<8)NH.names.push("");
+  NH.seats[0].dev="";
+  try{x[1].c.send({t:"handover",H:NH})}catch(e){return}
+  const me=H.seats[0].n,code=H.code;
+  setTimeout(()=>{
+    for(const [kk,v] of conns){try{v.c.close()}catch(e){}conns.delete(kk)}
+    try{peer&&peer.destroy()}catch(e){}peer=null;
+    try{localStorage.removeItem("sp-host")}catch(e){}
+    mode="player";sure="";P={code,name:me,joined:true,net:"verbindet …",st:null,pending:null};store("sp-player",{code,name:me});
+    history.replaceState(null,"","#"+code);draw();setTimeout(pConnect,2500);
+  },600);
+}
+function takeOver(NH){
+  clearTimeout(pTimer);P&&(P.kicked=true);try{pConn&&pConn.close()}catch(e){}pConn=null;
+  try{peer&&peer.destroy()}catch(e){}peer=null;
+  H=NH;fixOld();mode="host";P=null;sure="";hSave();history.replaceState(null,"","#leiten");keepAwake();
+  setTimeout(()=>hStartPeer(),800);draw();
+}
 function newRoom(){ // neuer Code, Plätze leeren, Namen und Einstellungen behalten
   const o=H||{};for(const [k,v] of conns){try{v.c.send({t:"closed"});v.c.close()}catch(e){}conns.delete(k)}
   if(peer){try{peer.destroy()}catch(e){}peer=null}
@@ -682,6 +807,10 @@ function hMsg(c,d){
     else sendTo(c.peer);
   }else if(d.t==="fold"){
     if(H.phase==="play"&&H.stage<4&&d.rid===H.rid&&!s.fold){if(B())act(conns.get(c.peer).idx,"fold");else{s.fold=true;s.foldAt=now();hSave();draw()}}
+  }else if(d.t==="pre"){
+    if(d.rid===H.rid)setPre(conns.get(c.peer).idx,d.a||null);
+  }else if(d.t==="ready"){
+    if(d.rid===H.rid&&H.stage===4&&!s.ready){s.ready=true;hSave();draw()}
   }else if(d.t==="act"){
     if(d.rid===H.rid)act(conns.get(c.peer).idx,String(d.a),d.to);else sendTo(c.peer);
   }
@@ -700,7 +829,8 @@ function removeSeat(i,silent){
   hSave();draw();
 }
 const online=i=>[...conns.values()].some(v=>v.idx===i);
-const opener=()=>{const n=H.seats.length;return n?H.seats[H.round%n].n:""};
+const opIdx=()=>{const n=H.seats.length;return n?(((H.round-(H.rot||0))%n)+n)%n:0};
+const opener=()=>H.seats.length?H.seats[opIdx()].n:"";
 function ranking(){
   const q=Q[H.deck[H.round]];
   const rows=H.seats.map((s,i)=>({i,n:s.n,v:s.est!==null?s.est:parse(s.man),fold:s.fold,late:s.est===null&&parse(s.man)!==null})).filter(r=>r.v!==null)
@@ -711,9 +841,10 @@ function ranking(){
 function stateFor(idx){
   const s=H.seats[idx]||null,play=H.phase==="play",q=play?Q[H.deck[H.round]]:null;
   return {t:"state",phase:H.phase,round:H.round+1,total:H.deck.length,stage:H.stage,rid:H.rid,closed:H.closed,opener:play?opener():"",
-    seats:H.seats.map((x,i)=>({n:x.n,ok:x.est!==null,fold:x.fold,on:i===0||online(i),g:!!x.gone})),
-    q:q?{c:q.c,q:q.q,u:q.u,h:q.h.slice(0,Math.max(0,H.stage-1)),a:H.stage===4?q.a:null}:null,
-    you:s?{idx,n:s.n,est:s.est,at:s.at,fold:s.fold,foldAt:s.foldAt}:null,
+    seats:H.seats.map((x,i)=>({n:x.n,ok:x.est!==null,fold:x.fold,on:i===0||online(i),g:!!x.gone,r:i===0||!!x.ready})),
+    q:q?{c:q.c,q:q.q,u:q.u,h:hintsFor(H.deck[H.round]).slice(0,Math.max(0,H.stage-1)),a:H.stage===4?q.a:null}:null,
+    you:s?{idx,n:s.n,est:s.est,at:s.at,fold:s.fold,foldAt:s.foldAt,pre:s.pre||null,ready:!!s.ready}:null,
+    hist:(H.hist||[]).slice(-10),cur:play&&H.stage===4?roundSum():null,
     res:play&&H.stage===4?ranking().map(r=>({n:r.n,v:r.v,d:r.d,fold:r.fold,win:r.win})):null,b:betInfo()};
 }
 function sendTo(pid){const x=conns.get(pid);if(x&&x.c.open)try{x.c.send(stateFor(x.idx))}catch(e){}}
@@ -741,9 +872,18 @@ function hBuild(){
   for(const v of conns.values())v.idx=remap.has(v.idx)?remap.get(v.idx):v.idx;
   if(!H.bet)H.bet={...BET0};
   for(const s of seats){s.chips=B()?Math.max(1,H.bet.stack|0):0;s.out=false}
+  H.seed=Math.floor(Math.random()*1e9);H.hist=[];
   H.seats=seats;H.round=0;H.stage=0;H.rid++;H.closed="";H.err="";H.phase="play";H.dealer=-1;startHand();draw();
 }
+function roundSum(){
+  const q=Q[H.deck[H.round]],rk=ranking();
+  let w=rk.filter(r=>r.win).map(r=>r.n),gain=null;
+  if(B()&&H.payout){const net=H.payout.won.map(x=>({n:x.n,d:x.w-x.inv})).filter(x=>x.d>0);w=net.map(x=>x.n);gain=net.map(x=>x.d)}
+  return {r:H.round+1,c:q.c,q:q.q,u:q.u,a:q.a,w,gain,pot:B()?H.seats.reduce((x,s)=>x+(s.inv||0),0):null,
+    e:rk.map(r=>({n:r.n,v:r.v,f:!!r.fold}))};
+}
 function hNextQ(){
+  if(H.stage===4){H.hist=H.hist||[];if(!H.hist.some(x=>x.r===H.round+1))H.hist.push(roundSum())}
   if(H.round>=H.deck.length-1){H.phase="end";return draw()}
   if(B()&&H.seats.filter(s=>!s.out).length<2){H.phase="end";return draw()}
   H.round++;H.stage=0;H.rid++;H.closed="";for(const s of H.seats)Object.assign(s,{est:null,at:"",fold:false,foldAt:"",man:""});startHand();draw();
@@ -765,7 +905,7 @@ function seatList(showNums){
     const stat=s.fold?`<span class="tag raus">raus ${esc(s.foldAt)}</span>`:s.est!==null?`<span class="tag ok">✓ ${esc(s.at)}</span>`:H.phase==="play"&&st>0?`<span class="tag raus">keine Schätzung</span>`:`<span class="tag">wartet</span>`;
     const bi=H.phase==="play"&&B()?betInfo():null;
     const chip=bi?`<span class="small">${s.out?"pleite":fmt(s.chips)}${s.bet?` · setzt ${fmt(s.bet)}`:""}${s.allin&&!s.out?" · all-in":""}</span>`:"";
-    return `<div class="seat ${bi&&bi.cur===i?"turn":""}"><span><span class="dot ${i===0||online(i)?"on":""}"></span><b>${esc(s.n)}</b>${i===0?" (du)":""}${bi?marks(bi,i):H.phase==="play"&&i===H.round%H.seats.length?' <span class="small">eröffnet</span>':""}<br>${chip}</span><span class="sr">${stat}${rm}</span></div>`}).join("")}</div>
+    return `<div class="seat ${bi&&bi.cur===i?"turn":""}"><span><span class="dot ${i===0||online(i)?"on":""}"></span><b>${esc(s.n)}</b>${i===0?" (du)":""}${bi?marks(bi,i):H.phase==="play"&&i===opIdx()?' <span class="small">eröffnet</span>':""}<br>${chip}</span><span class="sr">${stat}${rm}</span></div>`}).join("")}</div>
    <p class="small muted">✕ entfernt doppelte oder falsche Einträge. Im laufenden Spiel scheidet der Platz aus; ein Einsatz im Pot bleibt dort.</p>
    ${H.phase==="play"&&st===0?`<p class="small muted">${H.seats.filter(s=>!s.gone&&s.est!==null).length} von ${H.seats.filter(s=>!s.gone&&!s.out).length} haben abgegeben.</p>`:""}</div>`;
 }
@@ -796,18 +936,22 @@ function hPlayHTML(){
     st===1?`<button class="gold big" id="adv">Hinweis 1 aufdecken</button>`:
     st===2?`<button class="gold big" id="adv">Hinweis 2 aufdecken</button>`:
     st===3?`<button class="coral big" id="adv">Auflösen</button>`:
-    `<button class="coral big" id="next">${last?"Spiel beenden":"Nächste Frage"}</button>`;
+    (()=>{const nr=notReady();return nr.length?`<button class="gold big" id="next">${sure==="next"?`${nr.length} nicht bereit – trotzdem weiter?`:`Warte auf Bereit: ${esc(nr.map(s=>s.n).join(", "))}`}</button>`:
+      `<button class="coral big" id="next">${last?"Alle bereit ✓ – Spiel beenden":"Alle bereit ✓ – Nächste Frage"}</button>`})();
   return `<div class="wrap">
    ${phaseHTML(st)}
-   ${qCard(q.c,q.q,q.u,q.h.slice(0,Math.max(0,st-1)),st===4?q.a:null)}
+   ${qCard(q.c,q.q,q.u,hintsFor(H.deck[H.round]).slice(0,Math.max(0,st-1)),st===4?q.a:null)}
    <div class="row">${btn}${!bi&&st>1&&st<4?`<button class="ghost" id="back">Hinweis wieder verdecken</button>`:""}</div>
-   ${tableHTML(H.seats.map((x,i)=>({idx:i,n:x.n,on:i===0||online(i),ok:x.est!==null,fold:x.fold,gone:!!x.gone})),bi,0,{stage:st,phase:H.phase,opener:H.seats[H.round%H.seats.length]?.n})}
+   ${tableHTML(H.seats.map((x,i)=>({idx:i,n:x.n,on:i===0||online(i),ok:x.est!==null,fold:x.fold,gone:!!x.gone,r:i===0||!!x.ready})),bi,0,{stage:st,phase:H.phase,opener:opener()})}
    ${bi&&st>=1&&st<=3&&H.cur===0?actPanel(bi,0,H.seats[0].n,false):""}
+   ${bi&&st<=3&&H.cur!==0&&!H.seats[0].fold&&!H.seats[0].out&&(st>0||H.seats[0].est!==null)?prePanel(bi,0,H.seats[0].pre,st):""}
    ${bi&&st>=1&&st<=3&&H.cur>0?`<details class="card" style="margin-top:14px"><summary>Für ${esc(H.seats[H.cur].n)} entscheiden (falls Handy weg)</summary>${actPanel(bi,H.cur,H.seats[H.cur].n,true)}</details>`:""}
    <div class="setup">${hMeHTML()}${seatList()}</div>
    ${st===4?resHTML(ranking(),true):""}
    ${st===4&&bi&&H.payout?payoutHTML(H.payout):""}
-   <p class="small" style="margin-top:20px">Raum ${esc(H.code)} · <span class="dot ${netState==="online"?"on":""}"></span>${esc(netState)} · <button class="ghost" id="showlink" style="min-height:36px;padding:4px 12px">Link anzeigen</button></p>
+   ${histHTML(H.hist,st===4?roundSum():null)}
+   ${sure==="hoopen"||sure.startsWith("ho")?hoPanel():""}
+   <p class="small" style="margin-top:20px">Raum ${esc(H.code)} · <span class="dot ${netState==="online"?"on":""}"></span>${esc(netState)} · <button class="ghost" id="showlink" style="min-height:36px;padding:4px 12px">Link anzeigen</button> <button class="ghost" id="hoopen" style="min-height:36px;padding:4px 12px">Leitung abgeben</button></p>
    ${sure==="link"?codeBox():""}
   </div>`;
 }
@@ -834,6 +978,7 @@ function hEndHTML(){
   return `<div class="wrap"><div class="card" style="text-align:center;margin-top:20px"><span class="cat">Ende</span>
    <h2 class="q">${B()?`${esc(H.seats.slice().sort((a,b)=>b.chips-a.chips)[0].n)} gewinnt`:`Alle ${H.deck.length} Fragen gespielt`}</h2>
    ${B()?`<div class="res" style="text-align:left">${H.seats.slice().sort((a,b)=>b.chips-a.chips).map((s,k)=>`<div class="rr ${k===0?"win":""}"><span><b>${esc(s.n)}</b></span><span>${fmt(s.chips)} Chips</span></div>`).join("")}</div>`:`<p class="muted">Zählt eure Chips.</p>`}
+   ${histHTML(H.hist,null)}
    <div class="row" style="justify-content:center"><button class="coral big" id="go">Neue Fragen, gleiche Runde</button><button class="gold" id="setup">Einstellungen</button></div></div></div>`;
 }
 function qCard(c,q,u,hs,a){
@@ -869,6 +1014,7 @@ function pConnect(){
     pConn.on("open",()=>{clearTimeout(P.slow);P.miss=0;P.last=Date.now();P.net="verbunden";pConn.send({t:"hello",n:P.name,dev:DEV});if(P.pending&&P.st&&P.pending.rid===P.st.rid)pConn.send(P.pending);draw()});
     pConn.on("data",d=>{P.last=Date.now();if(d&&d.t==="state"){const j=JSON.stringify(d);if(j===P.lastJ&&P.net==="verbunden")return;P.lastJ=j;P.st=d;if(P.pending&&d.you&&d.you.est!==null)P.pending=null;store("sp-player",{code:P.code,name:P.name});draw()}else if(d&&d.t==="full"){P.net="Raum voll (8 Spieler)";draw()}else if(d&&d.t==="taken"){P.kicked=true;P.why=`Der Name „${d.n}“ ist schon an einem anderen Handy angemeldet. Nimm einen anderen Namen (z. B. mit Initial).`;P.st=null;draw()}
       else if(d&&d.t==="closed"){P.kicked=true;P.why="Der Spielleiter hat einen neuen Raum eröffnet. Neuen Link oder Code holen.";P.st=null;draw()}
+      else if(d&&d.t==="handover"&&d.H&&d.H.seats){takeOver(d.H)}
       else if(d&&d.t==="kicked"){P.kicked=true;clearTimeout(pTimer);P.st=null;draw()}});
     pConn.on("close",()=>{if(!P||P.kicked||pConn!==myConn)return;P.net="getrennt, verbinde neu …";draw();pTimer=setTimeout(pConnect,2500)});
     pConn.on("error",()=>{});
@@ -902,7 +1048,7 @@ function pGameHTML(){
     <ol class="rules"><li>Ins selbe WLAN wie der Spielleiter wechseln (nicht Mobilfunk).</li><li>VPN ausschalten. iPhone: Einstellungen → [Name] → iCloud → Privat-Relay aus.</li><li>Seite in Safari bzw. Chrome öffnen, nicht in WhatsApp oder einer anderen App.</li><li>Raumcode prüfen: ${esc(P.code)}</li></ol>
     <div class="two"><button class="coral" id="recon">Neu verbinden</button><button class="ghost" id="rejoin">Anderer Code</button></div><p class="muted small">Klappt es nicht: Spielleiter kann über „Für ${esc(P.name)} entscheiden“ für dich setzen, Schätzung per „Ohne Verbindung schätzen“.</p>${P.err?`<p class="muted small">Fehlercode: ${esc(P.err)}</p>`:""}</div>`:"";
   if(!s)return `<div class="phone">${head}${help||`<div class="seal"><p>Warte auf den Spielleiter …</p></div>`}<button class="ghost" id="leave">Raum verlassen</button></div>`;
-  if(s.phase!=="play")return `<div class="phone">${head}<div class="seal"><h2 style="font-size:26px">${s.phase==="end"?"Spiel vorbei":"Gleich geht’s los"}</h2><p class="muted">${s.phase==="end"?(s.b?"Endstand siehe unten.":"Zählt eure Chips."):"Der Spielleiter richtet das Spiel ein."}</p></div>${pTable(s,y)}<button class="ghost" id="leave">Raum verlassen</button></div>`;
+  if(s.phase!=="play")return `<div class="phone">${head}<div class="seal"><h2 style="font-size:26px">${s.phase==="end"?"Spiel vorbei":"Gleich geht’s los"}</h2><p class="muted">${s.phase==="end"?(s.b?"Endstand siehe unten.":"Zählt eure Chips."):"Der Spielleiter richtet das Spiel ein."}</p></div>${pTable(s,y)}${histHTML(s.hist,null)}<button class="ghost" id="leave">Raum verlassen</button></div>`;
   let box;
   if(s.b&&y&&s.b.seats[y.idx].out){
     box=`<div class="seal"><h2 style="font-size:24px">Pleite</h2><p class="muted">Keine Chips mehr – du schaust ab jetzt zu.</p></div>`;
@@ -925,12 +1071,15 @@ function pGameHTML(){
    ${pTable(s,y)}
    ${s.b&&y?`<p class="small" style="margin:12px 0 0">Dein Stack: <b>${fmt(s.b.seats[y.idx].c)}</b>${s.b.seats[y.idx].b?` · gesetzt ${fmt(s.b.seats[y.idx].b)}`:""} ${marks(s.b,y.idx)}</p>`:""}
    ${s.b&&y&&s.stage>=1&&s.stage<=3&&s.b.cur===y.idx?actPanel(s.b,y.idx,y.n,false):""}
+   ${s.b&&y&&s.stage<=3&&s.b.cur!==y.idx&&!y.fold&&(s.stage>0||y.est!==null)?prePanel(s.b,y.idx,y.pre,s.stage):""}
+   ${y&&s.stage===4&&!(s.b&&s.b.seats[y.idx].out)?(y.ready?`<div class="seal"><p><b>Bereit ✓</b></p><p class="muted small">Warte auf die anderen.</p></div>`:`<button class="coral big wide" id="pready" style="margin-top:14px">Bereit für die nächste Frage</button>`):""}
    ${box}
    ${s.res?`<div style="color:var(--ink)">${resHTMLp(s.res,s.q.u)}</div>`:""}
    ${s.b&&s.b.payout?payoutHTML(s.b.payout):""}
+   ${histHTML(s.hist,s.cur)}
    <button class="ghost" id="leave">Raum verlassen</button></div>`;
 }
-function pTable(s,y){return tableHTML(s.seats.map((x,i)=>({idx:i,n:x.n,on:x.on,ok:x.ok,fold:x.fold,gone:x.g})),s.b,y?y.idx:-1,{stage:s.stage,phase:s.phase,opener:s.opener})}
+function pTable(s,y){return tableHTML(s.seats.map((x,i)=>({idx:i,n:x.n,on:x.on,ok:x.ok,fold:x.fold,gone:x.g,r:x.r})),s.b,y?y.idx:-1,{stage:s.stage,phase:s.phase,opener:s.opener})}
 function resHTMLp(rows,U){
   const w=rows.filter(r=>r.win);
   return `<div class="card"><h3>${w.length?esc(w.map(r=>r.n).join(" & "))+(w.length>1?" teilen den Pot":" gewinnt den Pot"):"Keine gültige Schätzung"}</h3>
@@ -1000,6 +1149,10 @@ function draw(){
 }
 
 /* ================= EREIGNISSE ================= */
+function doPre(i,a){
+  if(mode==="host"){setPre(i,a);return}
+  if(mode==="player"&&pConn&&pConn.open&&P.st)pConn.send({t:"pre",rid:P.st.rid,a});
+}
 function doAct(i,a,to){
   if(mode==="host"){act(i,a,to);return}
   if(mode==="player"&&pConn&&pConn.open&&P.st){pConn.send(a==="fold"?{t:"fold",rid:P.st.rid}:{t:"act",rid:P.st.rid,a,to})}
@@ -1033,13 +1186,15 @@ document.addEventListener("submit",e=>{
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;const id=b.id==="adv2"?"adv":b.id;
   const two=k=>{if(sure===k){sure="";return true}sure=k;draw();return false};
+  if(b.dataset.pre){const i=+b.dataset.i,cur=mode==="host"?H.seats[i].pre:P&&P.st&&P.st.you&&P.st.you.pre;doPre(i,cur&&cur.a===b.dataset.pre?null:b.dataset.pre);return}
+  if(b.dataset.ho){const i=+b.dataset.ho;if(two("ho"+i))handOver(i);return}
   if(b.dataset.set){setRaise(+b.dataset.i,+b.dataset.set);return}
   if(b.dataset.step){const i=+b.dataset.i,box=b.closest(".act"),st=+box.dataset.step,cur=RV.v;
     let v=b.dataset.step==="1"?Math.floor(cur/st)*st+st:Math.ceil(cur/st)*st-st;setRaise(i,v);return}
   if(b.dataset.act||b.dataset.to){const i=+b.dataset.i;
     if(b.dataset.act==="fold"){if(!two("bfold"+i))return}
     doAct(i,b.dataset.act||"raise",b.dataset.to?+b.dataset.to:undefined);return}
-  if(id!=="adv"&&id!=="mfold"&&id!=="pfold"&&id!=="zfold"&&!b.dataset.rm&&id!=="newroom"&&sure!=="mshow"&&sure!=="pshow"&&sure!=="link")sure="";
+  if(id!=="adv"&&id!=="next"&&!b.dataset.ho&&id!=="hoopen"&&id!=="mfold"&&id!=="pfold"&&id!=="zfold"&&!b.dataset.rm&&id!=="newroom"&&sure!=="mshow"&&sure!=="pshow"&&sure!=="link")sure="";
   if(id==="mhost"){const o=load("sp-host");
     if(o&&o.names&&o.seats&&o.seats.length&&o.ts&&Date.now()-o.ts<6*3600e3){mode="pick";draw();return}
     mode="host";H=o&&o.names?o:null;history.replaceState(null,"","#leiten");keepAwake();newRoom()}
@@ -1063,7 +1218,7 @@ document.addEventListener("click",async e=>{
     }
     if(H.stage===0)H.closed=now();H.stage=Math.min(4,H.stage+1);draw()}
   else if(id==="back"){H.stage=Math.max(1,H.stage-1);draw()}
-  else if(id==="next")hNextQ();
+  else if(id==="next"){const nr=notReady();if(nr.length&&!two("next"))return;sure="";hNextQ()}
   else if(id==="mshow"){sure=sure==="mshow"?"":"mshow";draw()}
   else if(id==="mfold"){if(two("mfold")){Object.assign(H.seats[0],{fold:true,foldAt:now()});draw()}}
   else if(id==="copy"){try{await navigator.clipboard.writeText(joinLink(H.code));b.textContent="Kopiert"}catch(x){b.textContent="Bitte Link markieren"}}
@@ -1074,6 +1229,8 @@ document.addEventListener("click",async e=>{
   else if(b.dataset.rm){const i=+b.dataset.rm;if(two("rm"+i))removeSeat(i)}
   else if(id==="recon"){P.err="";P.net="verbindet …";try{peer&&peer.destroy()}catch(x){}peer=null;pConn=null;pConnect();draw()}
   else if(id==="rejoin"){clearTimeout(pTimer);if(P.net!=="verbunden"){P.code="";store("sp-player",{name:P.name})}P.kicked=false;P.why="";P.miss=0;P.joined=false;try{peer&&peer.destroy()}catch(x){}peer=null;pConn=null;draw()}
+  else if(id==="hoopen"){sure=sure==="hoopen"||sure.startsWith("ho")?"":"hoopen";draw()}
+  else if(id==="pready"){if(pConn&&pConn.open&&P.st)pConn.send({t:"ready",rid:P.st.rid})}
   else if(id==="toact"){const a=document.querySelector(".act");if(a)a.scrollIntoView({behavior:"smooth",block:"center"})}
   else if(id==="leave"){try{pConn&&pConn.close()}catch(x){}clearTimeout(pTimer);P=null;mode=null;history.replaceState(null,"",location.pathname+location.search);draw()}
   else if(id==="zshow"){Z.show=!Z.show;draw()}
